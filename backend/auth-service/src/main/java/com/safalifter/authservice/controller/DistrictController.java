@@ -35,21 +35,24 @@ public class DistrictController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Get district by id")
-    @PreAuthorize("hasAuthority('districts.read') or hasRole('ADMIN') or hasRole('ADMINISTRATOR') or (hasAuthority('READ_PRIVILEGE') and hasAnyRole('ADMIN','ADMINISTRATOR','DEPOT_FOREMAN','TECHNICIAN','MANAGINGDIRECTOR','DISTRICTMANAGER','FINANCEDIRECTOR','TECHNICALDIRECTOR','COMMERCIALDIRECTOR','BUSINESSMANAGER','USER'))")
+    // Names of regions, districts and depots are shown on every page, so any signed-in user may read them (writes stay restricted).
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<DistrictResponse> getById(@PathVariable Long id) {
         return ResponseEntity.ok(districtService.getById(id));
     }
 
     @GetMapping
     @Operation(summary = "List districts")
-    @PreAuthorize("hasAuthority('districts.read') or hasRole('ADMIN') or hasRole('ADMINISTRATOR') or (hasAuthority('READ_PRIVILEGE') and hasAnyRole('ADMIN','ADMINISTRATOR','DEPOT_FOREMAN','TECHNICIAN','MANAGINGDIRECTOR','DISTRICTMANAGER','FINANCEDIRECTOR','TECHNICALDIRECTOR','COMMERCIALDIRECTOR','BUSINESSMANAGER','USER'))")
+    // Names of regions, districts and depots are shown on every page, so any signed-in user may read them (writes stay restricted).
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<DistrictResponse>> getAll() {
         return ResponseEntity.ok(districtService.getAll());
     }
 
     @GetMapping("/region/{regionId}")
     @Operation(summary = "List districts by region")
-    @PreAuthorize("hasAuthority('districts.read') or hasRole('ADMIN') or hasRole('ADMINISTRATOR') or (hasAuthority('READ_PRIVILEGE') and hasAnyRole('ADMIN','ADMINISTRATOR','DEPOT_FOREMAN','TECHNICIAN','MANAGINGDIRECTOR','DISTRICTMANAGER','FINANCEDIRECTOR','TECHNICALDIRECTOR','COMMERCIALDIRECTOR','BUSINESSMANAGER','USER'))")
+    // Names of regions, districts and depots are shown on every page, so any signed-in user may read them (writes stay restricted).
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<DistrictResponse>> listByRegion(@PathVariable Long regionId) {
         return ResponseEntity.ok(districtService.listByRegionId(regionId));
     }

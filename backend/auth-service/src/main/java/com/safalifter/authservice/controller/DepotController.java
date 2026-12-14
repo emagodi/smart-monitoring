@@ -35,21 +35,24 @@ public class DepotController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Get depot by id")
-    @PreAuthorize("hasAuthority('depots.read') or hasRole('ADMIN') or hasRole('ADMINISTRATOR') or (hasAuthority('READ_PRIVILEGE') and hasAnyRole('ADMIN','ADMINISTRATOR','DEPOT_FOREMAN','TECHNICIAN','MANAGINGDIRECTOR','DISTRICTMANAGER','FINANCEDIRECTOR','TECHNICALDIRECTOR','COMMERCIALDIRECTOR','BUSINESSMANAGER','USER'))")
+    // Names of regions, districts and depots are shown on every page, so any signed-in user may read them (writes stay restricted).
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<DepotResponse> getById(@PathVariable Long id) {
         return ResponseEntity.ok(depotService.getById(id));
     }
 
     @GetMapping
     @Operation(summary = "List depots")
-    @PreAuthorize("hasAuthority('depots.read') or hasRole('ADMIN') or hasRole('ADMINISTRATOR') or (hasAuthority('READ_PRIVILEGE') and hasAnyRole('ADMIN','ADMINISTRATOR','DEPOT_FOREMAN','TECHNICIAN','MANAGINGDIRECTOR','DISTRICTMANAGER','FINANCEDIRECTOR','TECHNICALDIRECTOR','COMMERCIALDIRECTOR','BUSINESSMANAGER','USER'))")
+    // Names of regions, districts and depots are shown on every page, so any signed-in user may read them (writes stay restricted).
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<DepotResponse>> getAll() {
         return ResponseEntity.ok(depotService.getAll());
     }
 
     @GetMapping("/district/{districtId}")
     @Operation(summary = "List depots by district")
-    @PreAuthorize("hasAuthority('depots.read') or hasRole('ADMIN') or hasRole('ADMINISTRATOR') or (hasAuthority('READ_PRIVILEGE') and hasAnyRole('ADMIN','ADMINISTRATOR','DEPOT_FOREMAN','TECHNICIAN','MANAGINGDIRECTOR','DISTRICTMANAGER','FINANCEDIRECTOR','TECHNICALDIRECTOR','COMMERCIALDIRECTOR','BUSINESSMANAGER','USER'))")
+    // Names of regions, districts and depots are shown on every page, so any signed-in user may read them (writes stay restricted).
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<DepotResponse>> listByDistrict(@PathVariable Long districtId) {
         return ResponseEntity.ok(depotService.listByDistrictId(districtId));
     }

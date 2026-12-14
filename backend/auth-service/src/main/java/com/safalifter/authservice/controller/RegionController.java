@@ -35,7 +35,8 @@ public class RegionController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Get region by id")
-    @PreAuthorize("hasAuthority('regions.read') or hasRole('ADMIN') or hasRole('ADMINISTRATOR') or (hasAuthority('READ_PRIVILEGE') and hasAnyRole('ADMIN','ADMINISTRATOR','DEPOT_FOREMAN','TECHNICIAN','MANAGINGDIRECTOR','DISTRICTMANAGER','FINANCEDIRECTOR','TECHNICALDIRECTOR','COMMERCIALDIRECTOR','BUSINESSMANAGER','USER'))")
+    // Names of regions, districts and depots are shown on every page, so any signed-in user may read them (writes stay restricted).
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<RegionResponse> getById(@PathVariable Long id) {
         log.info("Get region id: {}", id);
         return ResponseEntity.ok(regionService.getById(id));
@@ -43,7 +44,8 @@ public class RegionController {
 
     @GetMapping
     @Operation(summary = "List regions")
-    @PreAuthorize("hasAuthority('regions.read') or hasRole('ADMIN') or hasRole('ADMINISTRATOR') or (hasAuthority('READ_PRIVILEGE') and hasAnyRole('ADMIN','ADMINISTRATOR','DEPOT_FOREMAN','TECHNICIAN','MANAGINGDIRECTOR','DISTRICTMANAGER','FINANCEDIRECTOR','TECHNICALDIRECTOR','COMMERCIALDIRECTOR','BUSINESSMANAGER','USER'))")
+    // Names of regions, districts and depots are shown on every page, so any signed-in user may read them (writes stay restricted).
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<RegionResponse>> getAll() {
         log.info("List regions");
         return ResponseEntity.ok(regionService.getAll());
