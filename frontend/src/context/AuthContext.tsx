@@ -13,6 +13,8 @@ export interface AuthUser {
   employeeNumber?: string;
   status?: string;
   userType?: string;
+  regionId?: number | null;
+  districtId?: number | null;
   depotId?: number | null;
   supplierId?: number | null;
   supplierCode?: string;
@@ -117,6 +119,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           employeeNumber: data?.employeeNumber ?? data?.employee_number ?? '',
           status: data?.status ?? 'ACTIVE',
           userType: data?.userType ?? data?.user_type ?? '',
+          regionId: data?.regionId ?? data?.region_id ?? null,
+          districtId: data?.districtId ?? data?.district_id ?? null,
           depotId: data?.depotId ?? data?.depot_id ?? null,
           supplierId: data?.supplierId ?? data?.supplier_id ?? null,
           supplierCode: data?.supplierCode ?? data?.supplier_code ?? '',

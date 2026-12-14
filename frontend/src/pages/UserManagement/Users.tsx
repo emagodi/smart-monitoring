@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { useGeography, inArea } from "../Registry/geo";
 import { HeroStat, HeroStats, MobileFilters, PageHero, useTableSort, SortHeader } from "../../components/ui/page";
 import Alert from "../../components/ui/alert/Alert";
 import { Modal } from "../../components/ui/modal";
@@ -131,6 +132,8 @@ const resolveApiMessage = (error: unknown, fallback: string) => {
 
 export default function Users() {
   const { token, hasPermission } = useAuth();
+  // Admins with an area of responsibility can only assign users inside that area.
+  const geo = useGeography(token);
   const initialLoadTokenRef = useRef<string | null>(null);
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [roles, setRoles] = useState<RoleOption[]>([]);
@@ -1002,7 +1005,7 @@ export default function Users() {
       >
         <div className="flex max-h-[94vh] flex-col bg-white dark:bg-slate-950">
           {/* Header: same blue hero as every page */}
-          <div className="relative overflow-hidden bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-6 py-4 text-white">
+          <div className="relative overflow-hidden bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] px-6 py-4 text-white">
             <div className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-sky-400/20 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-red-400/10 blur-3xl" />
             <div className="relative flex items-start justify-between gap-4">
@@ -1200,14 +1203,14 @@ export default function Users() {
                       label="Region"
                       value={formState.region}
                       onChange={handleRegionChange}
-                      options={regionOptions.map((item) => ({ value: item.name, label: item.name }))}
+                      options={inArea(regionOptions, geo.areaIds?.regionIds).map((item) => ({ value: item.name, label: item.name }))}
                       placeholder="All regions"
                     />
                     <SelectField
                       label="District"
                       value={formState.district}
                       onChange={handleDistrictChange}
-                      options={districtOptions.map((item) => ({ value: item.name, label: item.name }))}
+                      options={inArea(districtOptions, geo.areaIds?.districtIds).map((item) => ({ value: item.name, label: item.name }))}
                       placeholder={formState.region ? "All districts" : "Choose a region first"}
                       disabled={!formState.region}
                     />
@@ -1215,7 +1218,7 @@ export default function Users() {
                       label="Depot"
                       value={formState.depot}
                       onChange={(v) => updateForm("depot", v)}
-                      options={depotOptions.map((item) => ({ value: item.name, label: item.name }))}
+                      options={inArea(depotOptions, geo.areaIds?.depotIds).map((item) => ({ value: item.name, label: item.name }))}
                       placeholder={formState.district ? "No depot (wider access)" : "Choose a district first"}
                       disabled={!formState.district}
                     />

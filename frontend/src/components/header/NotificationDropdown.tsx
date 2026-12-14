@@ -113,7 +113,7 @@ export default function NotificationDropdown() {
 
       {open ? (
         <div className="absolute right-0 z-[999] mt-3 flex max-h-[min(560px,80vh)] w-[min(380px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900">
-          <div className="bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-4 pb-3 pt-3.5 text-white">
+          <div className="bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] px-4 pb-3 pt-3.5 text-white">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-semibold">Notifications</p>

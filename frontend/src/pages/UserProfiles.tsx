@@ -249,7 +249,7 @@ export default function UserProfiles() {
       <PageMeta title="My profile | Transformer Monitoring System" description="Your account, security and alert delivery preferences." />
       <div className="space-y-4">
         {/* Identity banner */}
-        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] p-6 text-white">
+        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] p-6 text-white">
           <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
           <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">

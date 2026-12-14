@@ -329,7 +329,7 @@ const AppSidebar: React.FC = () => {
 
   return (
     <aside
-      className={`fixed left-0 top-0 flex flex-col border-r border-white/10 bg-[#007cbe] text-slate-100 h-screen transition-all duration-300 ease-in-out z-50
+      className={`fixed left-0 top-0 flex flex-col border-r border-white/10 bg-[#00527c] text-slate-100 h-screen transition-all duration-300 ease-in-out z-50
         ${isExpanded || isMobileOpen ? "w-[220px]" : "w-[72px]"}
         ${isMobileOpen ? "translate-x-0" : "-translate-x-full"}
         lg:translate-x-0 font-outfit`}
@@ -338,9 +338,9 @@ const AppSidebar: React.FC = () => {
         if (isMobileOpen && (e.target as HTMLElement).closest("a")) closeMobileSidebar();
       }}
     >
-      <div className="absolute inset-0 bg-[#007cbe]" />
+      <div className="absolute inset-0 bg-[#00527c]" />
 
-      <div className={`relative flex h-16 items-center border-b border-white/15 bg-[#007cbe] px-3 ${
+      <div className={`relative flex h-16 items-center border-b border-white/15 bg-[#00527c] px-3 ${
         !isExpanded && !isMobileOpen ? "justify-center px-0" : ""
       }`}>
         <Link
@@ -447,7 +447,7 @@ const AppSidebar: React.FC = () => {
         </nav>
 
         <div className="relative mt-auto px-3 pb-3 pt-5">
-          <div className={`overflow-hidden rounded-[24px] border border-white/15 bg-[#007cbe] p-3 ${!isExpanded && !isMobileOpen ? "items-center justify-center px-2 py-3" : ""}`}>
+          <div className={`overflow-hidden rounded-[24px] border border-white/15 bg-[#00527c] p-3 ${!isExpanded && !isMobileOpen ? "items-center justify-center px-2 py-3" : ""}`}>
             {isExpanded || isMobileOpen ? (
               <>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-blue-200/45">

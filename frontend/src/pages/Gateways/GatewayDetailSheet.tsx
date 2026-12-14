@@ -210,7 +210,7 @@ export function GatewayDetailSheet({
       <button type="button" aria-label="Close" className="absolute inset-0 bg-slate-950/55 backdrop-blur-sm" onClick={onClose} />
       <div className="relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[26px] bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-[28px] dark:bg-slate-950">
         {/* ------------------------------------------------ header */}
-        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-4 pb-4 pt-4 text-white sm:px-6 sm:pt-5">
+        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] px-4 pb-4 pt-4 text-white sm:px-6 sm:pt-5">
           <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-red-500/25 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/4 h-52 w-52 rounded-full bg-sky-400/20 blur-3xl" />
           <div className="relative flex items-start gap-3 sm:gap-4">
@@ -598,7 +598,7 @@ function Timeline({ items }: { items: Array<{ label: string; at?: string | null;
 
 function SimCardVisual({ a }: { a: DetailSim }) {
   return (
-    <div className="relative aspect-[1.6] w-full overflow-hidden rounded-[22px] rounded-tr-[46px] bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] p-5 text-white shadow-xl shadow-blue-900/30">
+    <div className="relative aspect-[1.6] w-full overflow-hidden rounded-[22px] rounded-tr-[46px] bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] p-5 text-white shadow-xl shadow-blue-900/30">
       <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-red-500/30 blur-2xl" />
       <div className="pointer-events-none absolute -bottom-12 -left-6 h-36 w-36 rounded-full bg-sky-400/25 blur-2xl" />
       <div className="relative flex h-full flex-col justify-between">
