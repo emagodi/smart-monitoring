@@ -789,7 +789,7 @@ export default function NotificationCenter() {
             </div>
 
             <div className="mt-4 overflow-x-auto">
-              <table className="min-w-full border-separate border-spacing-y-2">
+              <table className="min-w-full">
                 <thead>
                   <tr className="text-left text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-gray-400">
                     <SortHeader k="recipient" sort={entrySort.sort} onSort={entrySort.onSort} thClassName="px-3 py-2">Recipient</SortHeader>
@@ -817,7 +817,7 @@ export default function NotificationCenter() {
                     </tr>
                   ) : (
                     entrySort.sorted.map((entry) => (
-                      <tr key={entry.id} className="rounded-[22px] bg-slate-50/70 dark:bg-slate-900">
+                      <tr key={entry.id}>
                         <td className="rounded-l-[22px] px-3 py-3">
                           <div>
                             <p className="text-sm font-semibold text-slate-900 dark:text-white">{entry.displayName}</p>
@@ -920,7 +920,7 @@ export default function NotificationCenter() {
 
             <div className="mt-5 grid gap-5 xl:grid-cols-[1.3fr_1fr]">
               <div className="overflow-x-auto rounded-3xl border border-slate-200 dark:border-gray-800">
-                <table className="min-w-full border-separate border-spacing-y-0">
+                <table className="min-w-full">
                   <thead className="bg-slate-50 dark:bg-slate-950">
                     <tr className="text-left text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-gray-400">
                       <SortHeader k="number" sort={eligSort.sort} onSort={eligSort.onSort} thClassName="px-4 py-3">WhatsApp Number</SortHeader>
@@ -973,7 +973,7 @@ export default function NotificationCenter() {
               </div>
 
               <div className="overflow-x-auto rounded-3xl border border-slate-200 dark:border-gray-800">
-                <table className="min-w-full border-separate border-spacing-y-0">
+                <table className="min-w-full">
                   <thead className="bg-slate-50 dark:bg-slate-950">
                     <tr className="text-left text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-gray-400">
                       <SortHeader k="template" sort={templateSort.sort} onSort={templateSort.onSort} thClassName="px-4 py-3">Template</SortHeader>

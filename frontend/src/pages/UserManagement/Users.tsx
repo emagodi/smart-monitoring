@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useGeography, inArea } from "../Registry/geo";
-import { HeroStat, HeroStats, MobileFilters, PageHero, useTableSort, SortHeader } from "../../components/ui/page";
+import { HeroStat, HeroStats, MobileFilters, PageHero, Pager, useTableSort, SortHeader } from "../../components/ui/page";
 import Alert from "../../components/ui/alert/Alert";
 import { Modal } from "../../components/ui/modal";
 import { ActionMenu } from "../../components/ui/dropdown/ActionMenu";
@@ -334,6 +334,11 @@ export default function Users() {
     status: (u) => u.status,
     login: (u) => u.lastLoginAt,
   });
+  // Paged like every other list: rows per page from the pager, back to page 1 when the filters or sort change.
+  const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(10);
+  useEffect(() => setPage(0), [search, roleFilter, userTypeFilter, statusFilter, pageSize, sort]);
+  const pagedUsers = useMemo(() => sortedUsers.slice(page * pageSize, page * pageSize + pageSize), [sortedUsers, page, pageSize]);
 
   const activeCount = users.filter((user) => (user.status || "ACTIVE") === "ACTIVE").length;
   const inactiveCount = users.length - activeCount;
@@ -616,7 +621,7 @@ export default function Users() {
       </PageHero>
       {notice ? <Alert variant={notice.variant} title={notice.title} message={notice.message} /> : null}
 
-      <section className="ui-panel flex max-h-[75vh] min-h-0 flex-col overflow-hidden">
+      <section className="ui-panel flex flex-col overflow-hidden">
         <div className="border-b border-slate-200/80 p-4 dark:border-slate-800">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
               <div>
@@ -802,9 +807,9 @@ export default function Users() {
             </div>
           ) : (
             <>
-              <div className="min-h-0 flex-1 overflow-auto p-4 pt-0">
-                <table className="min-w-full border-separate border-spacing-y-2.5">
-                  <thead className="sticky top-0 z-10 bg-white/95 backdrop-blur dark:bg-slate-950/95">
+              <div className="overflow-x-auto">
+                <table className="min-w-full">
+                  <thead>
                     <tr className="text-left text-[11px] uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
                       <th className="px-3 py-2.5">
                         <input
@@ -847,14 +852,14 @@ export default function Users() {
                         </td>
                       </tr>
                     ) : (
-                      sortedUsers.map((user) => {
+                      pagedUsers.map((user) => {
                         const initials =
                           `${user.firstname?.[0] || ""}${user.lastname?.[0] || ""}`.toUpperCase() || "U";
                         const isActive = (user.status || "ACTIVE") === "ACTIVE";
 
                         return (
-                          <tr key={user.id} className="enterprise-subtle-card">
-                            <td className="rounded-l-[22px] px-3 py-3">
+                          <tr key={user.id}>
+                            <td className="px-3 py-3">
                               <input
                                 type="checkbox"
                                 checked={selectedIds.includes(user.id)}
@@ -913,7 +918,7 @@ export default function Users() {
                             <td className="px-3 py-3 text-sm text-slate-600 dark:text-slate-300">
                               {formatDate(user.lastLoginAt)}
                             </td>
-                            <td className="rounded-r-[22px] px-3 py-3 text-right">
+                            <td className="px-3 py-3 text-right">
                               <ActionMenu
                                 placement="bottom-end"
                                 buttonClassName="hover:bg-slate-200/70 dark:hover:bg-slate-800/80"
@@ -973,10 +978,12 @@ export default function Users() {
                 </table>
               </div>
 
+              <Pager page={page} pageSize={pageSize} total={filteredUsers.length} onPage={setPage} onPageSize={setPageSize} />
+
               <div className="border-t border-slate-200/80 px-4 py-3 dark:border-slate-800">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                   <p className="text-sm text-slate-500 dark:text-slate-400">
-                    Showing {filteredUsers.length.toLocaleString()} of {users.length.toLocaleString()} users
+                    {filteredUsers.length.toLocaleString()} of {users.length.toLocaleString()} users match
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="enterprise-chip px-3 py-1.5 text-sm text-slate-600 dark:text-slate-300">
