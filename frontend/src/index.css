@@ -1297,8 +1297,7 @@ table:not(.plain-table) > tbody > tr:hover { background: linear-gradient(90deg, 
 .dark table:not(.plain-table) > thead th { color: #94a3b8; }
 .dark table:not(.plain-table) > tbody > tr { border-top-color: #1e293b; }
 .dark table:not(.plain-table) > tbody > tr:hover { background: linear-gradient(90deg, rgb(0 124 190 / 0.06), rgb(239 68 68 / 0.05)); }
-/* Comfortable default spacing; a table that sets its own padding keeps it (base layer sits under utilities). */
-@layer base {
-  table:not(.plain-table) > thead th { padding: 12px 16px; }
-  table:not(.plain-table) > tbody td { padding: 12px 16px; }
-}
+/* Same spacing and text size everywhere (as on the Gateways table): applied over each table's own classes. */
+table:not(.plain-table) > thead th { padding: 12px 16px; }
+table:not(.plain-table) > tbody td { padding: 12px 16px; font-size: 12px; vertical-align: middle; }
+table:not(.plain-table) { border-collapse: collapse; border-spacing: 0; }

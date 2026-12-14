@@ -243,8 +243,8 @@ export default function UserTypesPage() {
               action={hasPermission("usertypes.create") ? <Button onClick={openCreate}>Create User Type</Button> : null}
             />
           ) : (
-            <div className="overflow-x-auto p-4 pt-0">
-              <table className="min-w-full border-separate border-spacing-y-2.5">
+            <div className="overflow-x-auto">
+              <table className="min-w-full">
                 <thead>
                   <tr className="text-left text-[11px] uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
                     <SortHeader k="name" sort={sort} onSort={onSort} thClassName="px-3 py-2.5">User Type</SortHeader>
@@ -259,8 +259,8 @@ export default function UserTypesPage() {
                     const status = userType.status || "ACTIVE";
 
                     return (
-                      <tr key={userType.id} className="enterprise-subtle-card">
-                        <td className="rounded-l-[22px] px-3 py-3">
+                      <tr key={userType.id}>
+                        <td className="px-3 py-3">
                           <div className="flex items-center gap-3">
                             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300">
                               <Building2 className="h-4.5 w-4.5" />
@@ -311,7 +311,7 @@ export default function UserTypesPage() {
                             </span>
                           </div>
                         </td>
-                        <td className="rounded-r-[22px] px-3 py-3 text-right">
+                        <td className="px-3 py-3 text-right">
                           <ActionMenu
                             placement="bottom-end"
                             onView={() => openEdit(userType)}
