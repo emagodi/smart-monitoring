@@ -23,7 +23,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] px-4 py-3.5 text-white sm:rounded-[26px] sm:px-5 sm:py-4 shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)]">
+    <section className="relative overflow-hidden rounded-2xl ptel-hero px-4 py-3.5 sm:rounded-2xl sm:px-5 sm:py-4 shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)]">
       <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-sky-400/10 blur-3xl" />
       <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -104,6 +104,87 @@ export function HeroStat({
   ) : (
     <div className={cls}>{body}</div>
   );
+}
+
+// ------------------------------------------------------------------ KPI cards (below the hero)
+
+const KPI_TONE = {
+  good: { icon: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300", pill: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300", text: "On track" },
+  warn: { icon: "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300", pill: "bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300", text: "Watch" },
+  bad: { icon: "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300", pill: "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300", text: "Action" },
+  neutral: { icon: "bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300", pill: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300", text: "" },
+} as const;
+
+/**
+ * One headline figure as a card: icon top-left, status pill top-right, the number in the middle, a one-line footer.
+ * Same props as HeroStat so a page can switch between them; `pill` overrides the text the tone gives the pill.
+ */
+export function KpiCard({
+  icon,
+  label,
+  value,
+  sub,
+  to,
+  onClick,
+  active,
+  loading,
+  tone,
+  pill,
+}: {
+  icon?: ReactNode;
+  label: string;
+  value: ReactNode;
+  sub?: ReactNode;
+  to?: string;
+  onClick?: () => void;
+  active?: boolean;
+  loading?: boolean;
+  tone?: "good" | "bad" | "warn";
+  pill?: ReactNode;
+}) {
+  const t = KPI_TONE[tone ?? "neutral"];
+  const pillText = pill ?? t.text;
+  const body = (
+    <>
+      <span className="flex items-start justify-between gap-2">
+        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl [&>svg]:h-4 [&>svg]:w-4 ${t.icon}`}>{icon}</span>
+        {pillText && !loading ? <span className={`truncate rounded-full px-2.5 py-0.5 text-[11px] font-bold ${t.pill}`}>{pillText}</span> : null}
+      </span>
+      <span className="mt-3 block truncate text-[13px] font-semibold text-slate-600 dark:text-slate-300">{label}</span>
+      {loading ? (
+        <span className="mt-2 block h-7 w-16 animate-pulse rounded-md bg-slate-100 dark:bg-slate-800" />
+      ) : (
+        <span className="mt-1 block truncate text-[28px] font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white">{value}</span>
+      )}
+      {sub ? (
+        <span className="mt-3 block truncate border-t border-slate-100 pt-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">{loading ? "\u00a0" : sub}</span>
+      ) : null}
+    </>
+  );
+  const cls = `block min-w-0 rounded-2xl border bg-white p-4 text-left shadow-[0_1px_2px_rgba(15,34,51,0.04)] transition dark:bg-slate-900 ${
+    active ? "border-blue-500 ring-2 ring-blue-500/30" : "border-slate-200 dark:border-slate-800"
+  }`;
+  const hover = "hover:border-blue-300 hover:shadow-md dark:hover:border-blue-500/50";
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} aria-pressed={active} className={`${cls} ${hover}`}>
+        {body}
+      </button>
+    );
+  }
+  return to ? (
+    <Link to={to} className={`${cls} ${hover}`}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls}>{body}</div>
+  );
+}
+
+/** Responsive grid for KpiCard: 2 across on phones, 3 on tablets, `cols` on wide screens. */
+export function KpiGrid({ children, cols = 6 }: { children: ReactNode; cols?: 3 | 4 | 5 | 6 }) {
+  const xl = { 3: "xl:grid-cols-3", 4: "xl:grid-cols-4", 5: "xl:grid-cols-5", 6: "xl:grid-cols-6" }[cols];
+  return <section aria-label="Key figures" className={`grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 ${xl}`}>{children}</section>;
 }
 
 /**
