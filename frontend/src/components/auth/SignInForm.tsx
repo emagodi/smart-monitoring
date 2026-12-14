@@ -53,10 +53,10 @@ export default function SignInForm() {
   };
 
   return (
-    <div className="w-full max-w-[440px] rounded-2xl bg-white px-8 py-9 text-slate-900 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] sm:px-11">
+    <div className="w-full max-w-[440px] rounded-2xl bg-white px-8 py-7 text-slate-900 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] sm:px-11">
       <div className="flex flex-col items-center text-center">
-        <img src="/images/powertel.png" alt="Powertel Communications" className="h-14 w-auto object-contain" />
-        <h1 className="mt-6 text-[28px] font-semibold tracking-tight text-[#007cbe]">Welcome back.</h1>
+        <img src="/images/powertel.png" alt="Powertel Communications" className="h-12 w-auto object-contain" />
+        <h1 className="mt-4 text-[26px] font-semibold tracking-tight text-[#007cbe]">Welcome back.</h1>
         <p className="mt-1 text-[15px] text-slate-600">Log in to your account</p>
       </div>
 
@@ -96,7 +96,7 @@ export default function SignInForm() {
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
         <div>
           <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[#006aa6]">
             Email
@@ -157,15 +157,11 @@ export default function SignInForm() {
         </button>
       </form>
 
-      <div className="mt-5 text-center">
+      <div className="mt-4 text-center">
         <Link to="/reset-password" className="text-[15px] text-[#006aa6] hover:text-[#00466f] hover:underline">
           Forgot Password?
         </Link>
       </div>
-
-      <p className="mt-8 text-center text-xs text-slate-400">
-        © {new Date().getFullYear()} Powertel Communications · A subsidiary of ZESA (Private) Limited
-      </p>
     </div>
   );
 }
