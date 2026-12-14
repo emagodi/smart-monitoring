@@ -329,7 +329,7 @@ const AppSidebar: React.FC = () => {
 
   return (
     <aside
-      className={`fixed left-0 top-0 flex flex-col border-r border-white/10 bg-[#00527c] text-slate-100 h-screen transition-all duration-300 ease-in-out z-50
+      className={`fixed left-0 top-0 flex flex-col border-r border-black/10 bg-[#003a5a] text-slate-100 h-screen transition-all duration-300 ease-in-out z-50
         ${isExpanded || isMobileOpen ? "w-[220px]" : "w-[72px]"}
         ${isMobileOpen ? "translate-x-0" : "-translate-x-full"}
         lg:translate-x-0 font-outfit`}
@@ -338,9 +338,9 @@ const AppSidebar: React.FC = () => {
         if (isMobileOpen && (e.target as HTMLElement).closest("a")) closeMobileSidebar();
       }}
     >
-      <div className="absolute inset-0 bg-[#00527c]" />
+      <div className="absolute inset-0 bg-[#003a5a]" />
 
-      <div className={`relative flex h-16 items-center border-b border-white/15 bg-[#00527c] px-3 ${
+      <div className={`relative flex h-16 items-center border-b-[3px] border-[#007cbe] bg-white px-3 ${
         !isExpanded && !isMobileOpen ? "justify-center px-0" : ""
       }`}>
         <Link
@@ -348,7 +348,7 @@ const AppSidebar: React.FC = () => {
           className={`flex items-center ${isExpanded || isMobileOpen ? "w-full justify-center" : "justify-center"}`}
         >
           <div
-            className={`flex items-center justify-center overflow-hidden bg-white shadow-[0_8px_24px_-8px_rgba(56,189,248,0.55)] ring-1 ring-white/60 transition-all duration-300 ${
+            className={`flex items-center justify-center overflow-hidden bg-white transition-all duration-300 ${
               isExpanded || isMobileOpen ? "min-h-[44px] w-[132px] rounded-2xl px-3 py-1.5" : "h-11 w-11 rounded-xl p-1"
             }`}
           >
@@ -366,7 +366,7 @@ const AppSidebar: React.FC = () => {
           {filteredNavGroups.map((group, groupIndex) => (
             <div key={groupIndex}>
               {(isExpanded || isMobileOpen) && group.items.length > 0 && (
-                <h3 className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-100/40">
+                <h3 className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#9cc7e0]">
                   {group.name}
                 </h3>
               )}
@@ -382,7 +382,7 @@ const AppSidebar: React.FC = () => {
                             !isExpanded && !isMobileOpen ? "justify-center px-2" : ""
                           } ${
                             isActive(item.path || "") 
-                              ? "rounded-lg bg-white/20 text-white" 
+                              ? "rounded-lg bg-[#007cbe] text-white shadow-sm shadow-black/20" 
                               : "text-blue-50/92 hover:bg-white/8 hover:text-white"
                           }`}
                         >
@@ -427,7 +427,7 @@ const AppSidebar: React.FC = () => {
                           !isExpanded && !isMobileOpen ? "justify-center px-2" : ""
                         } ${
                           isActive(item.path || "")
-                            ? "rounded-lg bg-white/20 text-white"
+                            ? "rounded-lg bg-[#007cbe] text-white shadow-sm shadow-black/20"
                             : "text-blue-50/92 hover:bg-white/8 hover:text-white"
                         }`}
                       >
@@ -447,10 +447,10 @@ const AppSidebar: React.FC = () => {
         </nav>
 
         <div className="relative mt-auto px-3 pb-3 pt-5">
-          <div className={`overflow-hidden rounded-[24px] border border-white/15 bg-[#00527c] p-3 ${!isExpanded && !isMobileOpen ? "items-center justify-center px-2 py-3" : ""}`}>
+          <div className={`overflow-hidden rounded-[24px] border border-white/10 bg-white/5 p-3 ${!isExpanded && !isMobileOpen ? "items-center justify-center px-2 py-3" : ""}`}>
             {isExpanded || isMobileOpen ? (
               <>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-blue-200/45">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9cc7e0]">
                   Grid Status
                 </p>
                 <p className="mt-1.5 text-sm font-medium text-white">

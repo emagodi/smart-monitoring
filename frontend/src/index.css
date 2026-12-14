@@ -1261,13 +1261,44 @@ html:not(.dark) .ptel-hero [class*="text-red-300"] { color: #b3141b; }
 html:not(.dark) .ptel-hero [class*="text-amber-200"],
 html:not(.dark) .ptel-hero [class*="text-amber-300"] { color: #8a4b00; }
 /* glass tiles, chips and outlines → light cards */
-html:not(.dark) .ptel-hero [class*="bg-white/"] { background-color: #f4f7fa; }
+html:not(.dark) .ptel-hero [class*="bg-white/"] { background-color: #f7fafc; }
 html:not(.dark) .ptel-hero [class*="bg-white/"]:hover { background-color: #e9f1f7; }
 html:not(.dark) .ptel-hero [class*="bg-white/"].text-white,
 html:not(.dark) .ptel-hero [class*="bg-white/"] .text-white { color: #0f2233; }
-html:not(.dark) .ptel-hero [class*="ring-white"] { --tw-ring-color: #dbe4eb; }
+html:not(.dark) .ptel-hero [class*="ring-white"] { --tw-ring-color: #c5d3df; }
 html:not(.dark) .ptel-hero [class*="border-white"] { border-color: #dbe4eb; }
 /* solid white buttons / selected tabs → Powertel blue */
 html:not(.dark) .ptel-hero .bg-white { background-color: #007cbe !important; color: #ffffff !important; }
 html:not(.dark) .ptel-hero .bg-white:hover { background-color: #006aa6 !important; }
 html:not(.dark) .ptel-hero .bg-white * { color: inherit; }
+
+/* ------------------------------------------------------------------ Data tables
+   One look for every table in the app, taken from the Gateways table: a blue→white→red tinted header with small
+   uppercase grey column titles, a clear line between rows and a tinted hover. Add .plain-table to opt a table out. */
+table:not(.plain-table) > thead {
+  background: linear-gradient(90deg, rgb(230 242 249 / 0.85), #ffffff 50%, rgb(254 242 242 / 0.75));
+  border-bottom: 1px solid #e2e8f0;
+}
+table:not(.plain-table) > thead th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #64748b;
+  white-space: nowrap;
+}
+table:not(.plain-table) > tbody > tr { border-top: 1px solid rgb(226 232 240 / 0.9); }
+table:not(.plain-table) > tbody > tr:first-child { border-top: 0; }
+table:not(.plain-table) > tbody > tr:hover { background: linear-gradient(90deg, rgb(230 242 249 / 0.45), rgb(254 242 242 / 0.35)); }
+.dark table:not(.plain-table) > thead {
+  background: linear-gradient(90deg, rgb(0 124 190 / 0.12), #0f172a 50%, rgb(239 68 68 / 0.1));
+  border-bottom-color: #1e293b;
+}
+.dark table:not(.plain-table) > thead th { color: #94a3b8; }
+.dark table:not(.plain-table) > tbody > tr { border-top-color: #1e293b; }
+.dark table:not(.plain-table) > tbody > tr:hover { background: linear-gradient(90deg, rgb(0 124 190 / 0.06), rgb(239 68 68 / 0.05)); }
+/* Comfortable default spacing; a table that sets its own padding keeps it (base layer sits under utilities). */
+@layer base {
+  table:not(.plain-table) > thead th { padding: 12px 16px; }
+  table:not(.plain-table) > tbody td { padding: 12px 16px; }
+}

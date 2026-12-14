@@ -146,22 +146,22 @@ export function KpiCard({
   const pillText = pill ?? t.text;
   const body = (
     <>
-      <span className="flex items-start justify-between gap-2">
-        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl [&>svg]:h-4 [&>svg]:w-4 ${t.icon}`}>{icon}</span>
-        {pillText && !loading ? <span className={`truncate rounded-full px-2.5 py-0.5 text-[11px] font-bold ${t.pill}`}>{pillText}</span> : null}
+      <span className="flex items-center gap-2">
+        <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg [&>svg]:h-3.5 [&>svg]:w-3.5 ${t.icon}`}>{icon}</span>
+        <span className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-600 dark:text-slate-300">{label}</span>
+        {pillText && !loading ? <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${t.pill}`}>{pillText}</span> : null}
       </span>
-      <span className="mt-3 block truncate text-[13px] font-semibold text-slate-600 dark:text-slate-300">{label}</span>
       {loading ? (
-        <span className="mt-2 block h-7 w-16 animate-pulse rounded-md bg-slate-100 dark:bg-slate-800" />
+        <span className="mt-2 block h-6 w-14 animate-pulse rounded-md bg-slate-100 dark:bg-slate-800" />
       ) : (
-        <span className="mt-1 block truncate text-[28px] font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white">{value}</span>
+        <span className="mt-1.5 block truncate text-2xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white">{value}</span>
       )}
       {sub ? (
-        <span className="mt-3 block truncate border-t border-slate-100 pt-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">{loading ? "\u00a0" : sub}</span>
+        <span className="mt-2 block truncate border-t border-slate-100 pt-2 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">{loading ? "\u00a0" : sub}</span>
       ) : null}
     </>
   );
-  const cls = `block min-w-0 rounded-2xl border bg-white p-4 text-left shadow-[0_1px_2px_rgba(15,34,51,0.04)] transition dark:bg-slate-900 ${
+  const cls = `block min-w-0 rounded-xl border bg-white px-3.5 py-3 text-left shadow-[0_1px_2px_rgba(15,34,51,0.04)] transition dark:bg-slate-900 ${
     active ? "border-blue-500 ring-2 ring-blue-500/30" : "border-slate-200 dark:border-slate-800"
   }`;
   const hover = "hover:border-blue-300 hover:shadow-md dark:hover:border-blue-500/50";
@@ -184,7 +184,7 @@ export function KpiCard({
 /** Responsive grid for KpiCard: 2 across on phones, 3 on tablets, `cols` on wide screens. */
 export function KpiGrid({ children, cols = 6 }: { children: ReactNode; cols?: 3 | 4 | 5 | 6 }) {
   const xl = { 3: "xl:grid-cols-3", 4: "xl:grid-cols-4", 5: "xl:grid-cols-5", 6: "xl:grid-cols-6" }[cols];
-  return <section aria-label="Key figures" className={`grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 ${xl}`}>{children}</section>;
+  return <section aria-label="Key figures" className={`grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 ${xl}`}>{children}</section>;
 }
 
 /**
