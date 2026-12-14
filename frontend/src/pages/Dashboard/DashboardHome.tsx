@@ -30,7 +30,8 @@ import { useCachedGet } from "../../lib/cache";
 import { displayName, displayPartner } from "../../lib/brand";
 import { useGeography } from "../Registry/geo";
 import { useScope } from "../../lib/scope";
-import { HeroButton, HeroStat, HeroStats, Notice, PageHero, fmtNum, timeAgo, useTableSort, SortHeader } from "../../components/ui/page";
+import { HeroButton, KpiCard, KpiGrid, Notice, PageHero, fmtNum, timeAgo, useTableSort, SortHeader } from "../../components/ui/page";
+import LiveDevices from "./LiveDevices";
 import { AreaTrend, Bars, BarsWithLine, C, ChartCard, Donut, Empty, Pipeline, RankBars } from "../../components/charts/DashCharts";
 import type { AlertSummary, AlertTrends, EstateStats, Overview } from "./types";
 import { STATUS_META, activeDispatch, eventText, statusOf, vehicleLabel, type Board, type IncidentAlert } from "../Response/shared";
@@ -194,42 +195,42 @@ export default function DashboardHome() {
     const T = (k: string, n: ReactNode) => <Fragment key={k}>{n}</Fragment>;
     if (active === "control")
       return [
-        T("new", <HeroStat icon={<Siren className="h-3.5 w-3.5 text-red-300" />} label="New alerts" value={fmtNum(sm?.newCount)} sub="waiting to be picked up" tone={sm?.newCount ? "bad" : "good"} to={incidentsLink} loading={!sm} />),
-        T("un", <HeroStat icon={<UserX className="h-3.5 w-3.5 text-amber-300" />} label="Unassigned" value={fmtNum(sm?.unassigned)} sub="open with no owner" tone={sm?.unassigned ? "warn" : undefined} to={incidentsLink} loading={!sm} />),
-        T("24", <HeroStat icon={<Activity className="h-3.5 w-3.5" />} label="Alerts · 24 h" value={fmtNum(sm?.last24h)} sub={`${fmtNum(alerts24hTotal)} raised this window`} to="/alerts" loading={!sm} />),
-        T("ta", <HeroStat icon={<Zap className="h-3.5 w-3.5 text-red-300" />} label="Transformers alerting" value={fmtNum(s?.transformersAlerting)} sub={`${fmtNum(s?.openAlerts)} open alerts`} tone={s?.transformersAlerting ? "bad" : "good"} to="/transformers?alerting=1" loading={loading} />),
-        T("ack", <HeroStat icon={<AlarmClock className="h-3.5 w-3.5" />} label="Avg acknowledge" value={mins(sm?.avgAcknowledgeMinutes)} sub="alert to first response" loading={!sm} />),
-        T("dis", <HeroStat icon={<ShieldOff className="h-3.5 w-3.5 text-amber-300" />} label="Disarmed sites" value={fmtNum(s?.disarmed)} sub="not protected now" tone={s?.disarmed ? "warn" : undefined} to="/transformers?arm=DISARMED" loading={loading} />),
+        T("new", <KpiCard icon={<Siren className="h-4 w-4" />} label="New alerts" value={fmtNum(sm?.newCount)} sub="waiting to be picked up" tone={sm?.newCount ? "bad" : "good"} to={incidentsLink} loading={!sm} />),
+        T("un", <KpiCard icon={<UserX className="h-4 w-4" />} label="Unassigned" value={fmtNum(sm?.unassigned)} sub="open with no owner" tone={sm?.unassigned ? "warn" : undefined} to={incidentsLink} loading={!sm} />),
+        T("24", <KpiCard icon={<Activity className="h-4 w-4" />} label="Alerts · 24 h" value={fmtNum(sm?.last24h)} sub={`${fmtNum(alerts24hTotal)} raised this window`} to="/alerts" loading={!sm} />),
+        T("ta", <KpiCard icon={<Zap className="h-4 w-4" />} label="Transformers alerting" value={fmtNum(s?.transformersAlerting)} sub={`${fmtNum(s?.openAlerts)} open alerts`} tone={s?.transformersAlerting ? "bad" : "good"} to="/transformers?alerting=1" loading={loading} />),
+        T("ack", <KpiCard icon={<AlarmClock className="h-4 w-4" />} label="Avg acknowledge" value={mins(sm?.avgAcknowledgeMinutes)} sub="alert to first response" loading={!sm} />),
+        T("dis", <KpiCard icon={<ShieldOff className="h-4 w-4" />} label="Disarmed sites" value={fmtNum(s?.disarmed)} sub="not protected now" tone={s?.disarmed ? "warn" : undefined} to="/transformers?arm=DISARMED" loading={loading} />),
       ];
     if (active === "dispatch") {
       const b = board.data;
       const fleet = b ? b.vehiclesAvailable + b.vehiclesDispatched + b.vehiclesOutOfService : null;
       return [
-        T("open", <HeroStat icon={<Siren className="h-3.5 w-3.5 text-red-300" />} label="Open incidents" value={fmtNum(sm?.open)} sub={`${fmtNum(sm?.newCount)} still new`} tone={sm?.open ? "bad" : "good"} to="/response" loading={!sm} />),
-        T("await", <HeroStat icon={<Inbox className="h-3.5 w-3.5 text-amber-300" />} label="Awaiting dispatch" value={fmtNum(sm?.acknowledged)} sub="acknowledged, no vehicle" tone={sm?.acknowledged ? "warn" : undefined} to="/response" loading={!sm} />),
-        T("way", <HeroStat icon={<Truck className="h-3.5 w-3.5" />} label="On the way" value={fmtNum(sm ? sm.dispatched + sm.enRoute : null)} sub={sm ? `${sm.dispatched} dispatched · ${sm.enRoute} en route` : undefined} to="/response" loading={!sm} />),
-        T("scene", <HeroStat icon={<MapPinned className="h-3.5 w-3.5 text-emerald-300" />} label="On scene" value={fmtNum(sm?.onScene)} sub="crews at the site" to="/response" loading={!sm} />),
-        T("free", <HeroStat icon={<CarFront className="h-3.5 w-3.5 text-emerald-300" />} label="Vehicles free" value={b ? `${b.vehiclesAvailable}/${fleet}` : "…"} sub={b ? `${b.vehiclesOutOfService} out of service` : undefined} tone={b && b.vehiclesAvailable === 0 ? "bad" : "good"} to="/fleet" loading={!b && board.loading} />),
-        T("arr", <HeroStat icon={<Timer className="h-3.5 w-3.5" />} label="Avg arrival" value={mins(sm?.avgArrivalMinutes)} sub="dispatch to on scene" loading={!sm} />),
+        T("open", <KpiCard icon={<Siren className="h-4 w-4" />} label="Open incidents" value={fmtNum(sm?.open)} sub={`${fmtNum(sm?.newCount)} still new`} tone={sm?.open ? "bad" : "good"} to="/response" loading={!sm} />),
+        T("await", <KpiCard icon={<Inbox className="h-4 w-4" />} label="Awaiting dispatch" value={fmtNum(sm?.acknowledged)} sub="acknowledged, no vehicle" tone={sm?.acknowledged ? "warn" : undefined} to="/response" loading={!sm} />),
+        T("way", <KpiCard icon={<Truck className="h-4 w-4" />} label="On the way" value={fmtNum(sm ? sm.dispatched + sm.enRoute : null)} sub={sm ? `${sm.dispatched} dispatched · ${sm.enRoute} en route` : undefined} to="/response" loading={!sm} />),
+        T("scene", <KpiCard icon={<MapPinned className="h-4 w-4" />} label="On scene" value={fmtNum(sm?.onScene)} sub="crews at the site" to="/response" loading={!sm} />),
+        T("free", <KpiCard icon={<CarFront className="h-4 w-4" />} label="Vehicles free" value={b ? `${b.vehiclesAvailable}/${fleet}` : "…"} sub={b ? `${b.vehiclesOutOfService} out of service` : undefined} tone={b && b.vehiclesAvailable === 0 ? "bad" : "good"} to="/fleet" loading={!b && board.loading} />),
+        T("arr", <KpiCard icon={<Timer className="h-4 w-4" />} label="Avg arrival" value={mins(sm?.avgArrivalMinutes)} sub="dispatch to on scene" loading={!sm} />),
       ];
     }
     if (active === "partner")
       return [
-        T("tx", <HeroStat icon={<Zap className="h-3.5 w-3.5" />} label="Transformers" value={fmtNum(s?.transformers)} sub={s ? `${s.groundMounted} GMT · ${s.poleMounted} PMT` : undefined} to="/transformers" loading={loading} />),
-        T("on", <HeroStat icon={<Gauge className="h-3.5 w-3.5 text-emerald-300" />} label="Online" value={fmtNum(s?.online)} sub={s?.onlinePercent != null ? `${s.onlinePercent}% of devices` : undefined} tone="good" to="/transformers?status=ONLINE" loading={loading} />),
-        T("off", <HeroStat icon={<WifiOff className="h-3.5 w-3.5 text-red-300" />} label="Offline" value={fmtNum(s?.offline)} sub={s ? `${s.delayed} delayed · ${s.neverSeen} never heard` : undefined} tone={s?.offline ? "bad" : undefined} to="/transformers?status=OFFLINE" loading={loading} />),
-        T("arm", <HeroStat icon={<ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />} label="Armed" value={fmtNum(s?.armed)} sub="sites protected" to="/transformers?arm=ARMED" loading={loading} />),
-        T("dis", <HeroStat icon={<ShieldOff className="h-3.5 w-3.5 text-amber-300" />} label="Disarmed" value={fmtNum(s?.disarmed)} sub={s ? `${s.armUnknown} not reported` : undefined} tone={s?.disarmed ? "warn" : undefined} to="/transformers?arm=DISARMED" loading={loading} />),
-        T("al", <HeroStat icon={<Siren className="h-3.5 w-3.5 text-red-300" />} label="Open alerts" value={fmtNum(s?.openAlerts)} sub={sm ? `${fmtNum(sm.last24h)} in the last 24 h` : undefined} tone={s?.openAlerts ? "bad" : "good"} to="/alerts" loading={loading} />),
+        T("tx", <KpiCard icon={<Zap className="h-4 w-4" />} label="Transformers" value={fmtNum(s?.transformers)} sub={s ? `${s.groundMounted} GMT · ${s.poleMounted} PMT` : undefined} to="/transformers" loading={loading} />),
+        T("on", <KpiCard icon={<Gauge className="h-4 w-4" />} label="Online" value={fmtNum(s?.online)} sub={s?.onlinePercent != null ? `${s.onlinePercent}% of devices` : undefined} tone="good" to="/transformers?status=ONLINE" loading={loading} />),
+        T("off", <KpiCard icon={<WifiOff className="h-4 w-4" />} label="Offline" value={fmtNum(s?.offline)} sub={s ? `${s.delayed} delayed · ${s.neverSeen} never heard` : undefined} tone={s?.offline ? "bad" : undefined} to="/transformers?status=OFFLINE" loading={loading} />),
+        T("arm", <KpiCard icon={<ShieldCheck className="h-4 w-4" />} label="Armed" value={fmtNum(s?.armed)} sub="sites protected" to="/transformers?arm=ARMED" loading={loading} />),
+        T("dis", <KpiCard icon={<ShieldOff className="h-4 w-4" />} label="Disarmed" value={fmtNum(s?.disarmed)} sub={s ? `${s.armUnknown} not reported` : undefined} tone={s?.disarmed ? "warn" : undefined} to="/transformers?arm=DISARMED" loading={loading} />),
+        T("al", <KpiCard icon={<Siren className="h-4 w-4" />} label="Open alerts" value={fmtNum(s?.openAlerts)} sub={sm ? `${fmtNum(sm.last24h)} in the last 24 h` : undefined} tone={s?.openAlerts ? "bad" : "good"} to="/alerts" loading={loading} />),
       ];
     // executive
     return [
-      T("tx", <HeroStat icon={<Zap className="h-3.5 w-3.5" />} label="Transformers" value={fmtNum(s?.transformers)} sub={s ? `${s.depotsCovered} depots covered` : undefined} to="/transformers" loading={loading} />),
-      T("on", <HeroStat icon={<Gauge className="h-3.5 w-3.5 text-emerald-300" />} label="Devices online" value={s?.onlinePercent != null ? `${s.onlinePercent}%` : "—"} sub={s ? `${fmtNum(s.online)} reporting · ${fmtNum(s.offline)} offline` : undefined} tone={s?.onlinePercent != null && s.onlinePercent < 80 ? "warn" : "good"} to="/sites" loading={loading} />),
-      T("arm", <HeroStat icon={<ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />} label="Armed" value={fmtNum(s?.armed)} sub={s ? `${fmtNum(s.disarmed)} disarmed` : undefined} to="/transformers?arm=ARMED" loading={loading} />),
-      T("open", <HeroStat icon={<Siren className="h-3.5 w-3.5 text-red-300" />} label="Open incidents" value={fmtNum(sm?.open ?? s?.openAlerts)} sub={s ? `${s.transformersAlerting} transformers alerting` : undefined} tone={(sm?.open ?? s?.openAlerts) ? "bad" : "good"} to={incidentsLink} loading={loading} />),
-      T("thr", <HeroStat icon={<Flame className="h-3.5 w-3.5 text-red-300" />} label="Real threats · 30 d" value={fmtNum(sm?.realThreats30d)} sub={sm ? `${fmtNum(sm.falseAlarms30d)} false alarms` : undefined} tone={sm?.realThreats30d ? "bad" : undefined} to={isNational ? "/insights" : incidentsLink} loading={canAlerts && !sm} />),
-      T("arr", <HeroStat icon={<Clock3 className="h-3.5 w-3.5" />} label="Avg time to scene" value={mins(sm?.avgArrivalMinutes)} sub={sm ? `acknowledge ${mins(sm.avgAcknowledgeMinutes)}` : undefined} loading={canAlerts && !sm} />),
+      T("tx", <KpiCard icon={<Zap className="h-4 w-4" />} label="Transformers" value={fmtNum(s?.transformers)} sub={s ? `${s.depotsCovered} depots covered` : undefined} to="/transformers" loading={loading} />),
+      T("on", <KpiCard icon={<Gauge className="h-4 w-4" />} label="Devices online" value={s?.onlinePercent != null ? `${s.onlinePercent}%` : "—"} sub={s ? `${fmtNum(s.online)} reporting · ${fmtNum(s.offline)} offline` : undefined} tone={s?.onlinePercent != null && s.onlinePercent < 80 ? "warn" : "good"} to="/sites" loading={loading} />),
+      T("arm", <KpiCard icon={<ShieldCheck className="h-4 w-4" />} label="Armed" value={fmtNum(s?.armed)} sub={s ? `${fmtNum(s.disarmed)} disarmed` : undefined} to="/transformers?arm=ARMED" loading={loading} />),
+      T("open", <KpiCard icon={<Siren className="h-4 w-4" />} label="Open incidents" value={fmtNum(sm?.open ?? s?.openAlerts)} sub={s ? `${s.transformersAlerting} transformers alerting` : undefined} tone={(sm?.open ?? s?.openAlerts) ? "bad" : "good"} to={incidentsLink} loading={loading} />),
+      T("thr", <KpiCard icon={<Flame className="h-4 w-4" />} label="Real threats · 30 d" value={fmtNum(sm?.realThreats30d)} sub={sm ? `${fmtNum(sm.falseAlarms30d)} false alarms` : undefined} tone={sm?.realThreats30d ? "bad" : undefined} to={isNational ? "/insights" : incidentsLink} loading={canAlerts && !sm} />),
+      T("arr", <KpiCard icon={<Clock3 className="h-4 w-4" />} label="Avg time to scene" value={mins(sm?.avgArrivalMinutes)} sub={sm ? `acknowledge ${mins(sm.avgAcknowledgeMinutes)}` : undefined} loading={canAlerts && !sm} />),
     ];
   };
   const tiles = kpis();
@@ -255,7 +256,7 @@ export default function DashboardHome() {
         }
       >
         {views.length > 1 ? (
-          <div className="mb-3 inline-flex flex-wrap gap-1 rounded-full bg-white/10 p-1 ring-1 ring-white/15" role="tablist">
+          <div className="inline-flex flex-wrap gap-1 rounded-full bg-white/10 p-1 ring-1 ring-white/15" role="tablist">
             {views.map((v) => (
               <Link
                 key={v}
@@ -273,10 +274,13 @@ export default function DashboardHome() {
             ))}
           </div>
         ) : null}
-        <HeroStats cols={tiles.length as 6}>{tiles}</HeroStats>
       </PageHero>
 
+      <KpiGrid cols={Math.min(6, Math.max(3, tiles.length)) as 6}>{tiles}</KpiGrid>
+
       {stats.error && !s ? <Notice>{stats.error}</Notice> : null}
+
+      {active === "executive" ? <LiveDevices token={token} pathOf={geo.pathOf} /> : null}
 
       {active === "executive" ? (
         <ExecutiveView

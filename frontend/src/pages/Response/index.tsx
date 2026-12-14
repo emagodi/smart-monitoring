@@ -219,7 +219,7 @@ export default function ResponseDesk() {
   return (
     <div className="space-y-4">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] px-5 py-4 text-white shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)]">
+      <section className="relative overflow-hidden rounded-2xl ptel-hero px-5 py-4 shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)]">
         <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-red-500/20 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-1/3 h-40 w-80 rounded-full bg-sky-400/10 blur-3xl" />
         <div className="relative flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">

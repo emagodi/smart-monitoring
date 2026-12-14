@@ -1217,3 +1217,57 @@ span.flatpickr-weekday,
   0% { transform: translateX(-100%); }
   100% { transform: translateX(300%); }
 }
+
+/* ------------------------------------------------------------------ Powertel page header
+   Every page header (PageHero and the pages with their own <section>) carries .ptel-hero.
+   Light mode: a white card with the Powertel blue→red line on top (as on Powertel Digital); the header content
+   was written for a dark gradient, so its white text, glass tiles and white buttons are remapped here.
+   Dark mode keeps the deep Powertel-blue gradient and the original white-on-blue content. */
+.ptel-hero {
+  background: linear-gradient(135deg, #003a5a 0%, #004a70 55%, #005d8c 100%);
+  color: #ffffff;
+}
+html:not(.dark) .ptel-hero {
+  background: #ffffff;
+  color: #0f2233;
+  border: 1px solid #e1e8ee;
+  box-shadow: 0 1px 2px rgba(15, 34, 51, 0.04), 0 8px 24px -18px rgba(0, 76, 120, 0.35);
+}
+.ptel-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #007cbe 0%, #007cbe 70%, #ed1c24 100%);
+  z-index: 1;
+}
+html:not(.dark) .ptel-hero .blur-3xl { display: none; }
+/* text */
+html:not(.dark) .ptel-hero .text-white:not([class*="bg-"]) { color: #0f2233; }
+html:not(.dark) .ptel-hero [class~="text-blue-50"],
+html:not(.dark) .ptel-hero [class*="text-blue-50/"],
+html:not(.dark) .ptel-hero [class*="text-blue-100"],
+html:not(.dark) .ptel-hero [class*="text-blue-200"],
+html:not(.dark) .ptel-hero [class*="text-sky-100"],
+html:not(.dark) .ptel-hero [class*="text-sky-200"],
+html:not(.dark) .ptel-hero [class*="text-slate-200"],
+html:not(.dark) .ptel-hero [class*="text-slate-300"],
+html:not(.dark) .ptel-hero [class*="text-white/"] { color: #4a6175; }
+html:not(.dark) .ptel-hero p.uppercase[class*="tracking-"] { color: #006aa6; }
+html:not(.dark) .ptel-hero [class*="text-emerald-200"],
+html:not(.dark) .ptel-hero [class*="text-emerald-300"] { color: #11683d; }
+html:not(.dark) .ptel-hero [class*="text-red-200"],
+html:not(.dark) .ptel-hero [class*="text-red-300"] { color: #b3141b; }
+html:not(.dark) .ptel-hero [class*="text-amber-200"],
+html:not(.dark) .ptel-hero [class*="text-amber-300"] { color: #8a4b00; }
+/* glass tiles, chips and outlines → light cards */
+html:not(.dark) .ptel-hero [class*="bg-white/"] { background-color: #f4f7fa; }
+html:not(.dark) .ptel-hero [class*="bg-white/"]:hover { background-color: #e9f1f7; }
+html:not(.dark) .ptel-hero [class*="bg-white/"].text-white,
+html:not(.dark) .ptel-hero [class*="bg-white/"] .text-white { color: #0f2233; }
+html:not(.dark) .ptel-hero [class*="ring-white"] { --tw-ring-color: #dbe4eb; }
+html:not(.dark) .ptel-hero [class*="border-white"] { border-color: #dbe4eb; }
+/* solid white buttons / selected tabs → Powertel blue */
+html:not(.dark) .ptel-hero .bg-white { background-color: #007cbe !important; color: #ffffff !important; }
+html:not(.dark) .ptel-hero .bg-white:hover { background-color: #006aa6 !important; }
+html:not(.dark) .ptel-hero .bg-white * { color: inherit; }

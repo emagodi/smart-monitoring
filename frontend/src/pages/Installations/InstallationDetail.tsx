@@ -86,7 +86,7 @@ export default function InstallationDetail() {
         <ArrowLeft className="h-4 w-4" /> Installations
       </Link>
 
-      <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] px-4 py-4 text-white shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)] sm:px-6 sm:py-5">
+      <section className="relative overflow-hidden rounded-2xl ptel-hero px-4 py-4 shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)] sm:px-6 sm:py-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-sky-200/80">Installation #{d.id}</p>
