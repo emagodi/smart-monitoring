@@ -103,6 +103,25 @@ export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 
 export const statusOf = (a: IncidentAlert): CaseStatus => a.caseStatus || (a.isAlert ? "NEW" : "RESOLVED");
 
+/**
+ * The four steps an incident goes through, as on the mobile app: Detected/New → Acknowledged → On site → Closed.
+ * A vehicle dispatch (Dispatched / En route) is an optional extra inside "Acknowledged".
+ */
+export type Step = "NEW" | "ACKNOWLEDGED" | "ON_SITE" | "CLOSED";
+export const stepOf = (a: IncidentAlert): Step => {
+  const st = statusOf(a);
+  if (st === "NEW") return "NEW";
+  if (st === "ON_SCENE") return "ON_SITE";
+  if (st === "RESOLVED" || st === "FALSE_ALARM") return "CLOSED";
+  return "ACKNOWLEDGED";
+};
+export const STEP_META: Record<Step, { label: string; dot: string; chip: string }> = {
+  NEW: { label: "New", dot: "bg-red-500", chip: "border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300" },
+  ACKNOWLEDGED: { label: "Acknowledged", dot: "bg-amber-500", chip: "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300" },
+  ON_SITE: { label: "On site", dot: "bg-blue-600", chip: "border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300" },
+  CLOSED: { label: "Closed", dot: "bg-emerald-500", chip: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300" },
+};
+
 export const STAGES: Array<{ key: CaseStatus; label: string; hint: string }> = [
   { key: "NEW", label: "New", hint: "Waiting for the contact centre" },
   { key: "ACKNOWLEDGED", label: "Acknowledged", hint: "Seen; needs a vehicle" },
