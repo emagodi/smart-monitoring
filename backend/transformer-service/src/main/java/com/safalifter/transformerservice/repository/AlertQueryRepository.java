@@ -59,7 +59,8 @@ public class AlertQueryRepository {
     private final NamedParameterJdbcTemplate jdbc;
 
     /** Filters accepted by the list endpoint. All fields are optional. */
-    public record AlertFilter(String supplierCode, Long depotId, String status, Long transformerId, String search) {
+    /** depotIds: the caller's area (null = national; empty = an area with no depots, matches nothing). */
+    public record AlertFilter(String supplierCode, List<Long> depotIds, String status, Long transformerId, String search) {
     }
 
     public List<AlertResponse> findPage(AlertFilter filter, int page, int size) {
@@ -135,9 +136,9 @@ public class AlertQueryRepository {
         return ids.stream().findFirst();
     }
 
-    public AlertSummaryResponse summary(String supplierCode, Long depotId) {
+    public AlertSummaryResponse summary(String supplierCode, List<Long> depotIds) {
         MapSqlParameterSource params = new MapSqlParameterSource();
-        String scope = buildWhere(new AlertFilter(supplierCode, depotId, null, null, null), params);
+        String scope = buildWhere(new AlertFilter(supplierCode, depotIds, null, null, null), params);
         params.addValue("openStatuses", OPEN_STATUSES);
 
         String countsSql = "SELECT " + EFFECTIVE_STATUS + " AS st, COUNT(*) AS n,"
@@ -226,9 +227,9 @@ public class AlertQueryRepository {
             clauses.add("a.supplier_code = :supplierCode");
             params.addValue("supplierCode", filter.supplierCode());
         }
-        if (filter.depotId() != null) {
-            clauses.add("a.depot_id = :depotId");
-            params.addValue("depotId", filter.depotId());
+        if (filter.depotIds() != null) {
+            clauses.add("a.depot_id IN (:depotIds)");
+            params.addValue("depotIds", filter.depotIds().isEmpty() ? List.of(-1L) : filter.depotIds());
         }
         if (filter.transformerId() != null) {
             clauses.add("a.transformer_id = :transformerId");

@@ -163,7 +163,7 @@ export default function AlertSiren() {
 
   return (
     <div className="sticky top-0 z-[60] -mx-3 mb-2 md:-mx-4 xl:-mx-6">
-      <div className={`flex flex-wrap items-center gap-2 px-3 py-2 text-white shadow-lg md:px-4 xl:px-6 ${muted || off ? "bg-red-700" : "animate-[pulse_1.2s_ease-in-out_infinite] bg-red-600"}`} role="alert">
+      <div className={`flex flex-wrap items-center gap-2 px-3 py-2 text-white shadow-lg md:px-4 xl:px-6 ${muted || off ? "bg-red-700" : "animate-[pulse_1.2s_ease-in-out_infinite] bg-[#ed1c24]"}`} role="alert">
         <Siren className="h-5 w-5 shrink-0" />
         <p className="min-w-0 flex-1 text-sm">
           <b>{pending.length} unacknowledged alert{pending.length === 1 ? "" : "s"}</b>

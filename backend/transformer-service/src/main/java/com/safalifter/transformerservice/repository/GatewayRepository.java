@@ -49,6 +49,7 @@ public interface GatewayRepository extends JpaRepository<Gateway, Long> {
 
     @Query("SELECT g FROM Gateway g WHERE " +
             "(:status IS NULL OR g.effectiveStatus = :status) AND " +
+            "(:areaScoped = FALSE OR g.depotId IN :scopeDepots) AND " +
             "((:regionId IS NULL AND (:regionName IS NULL OR :regionName = '')) OR g.regionId = :regionId OR LOWER(COALESCE(g.regionName, '')) = LOWER(:regionName)) AND " +
             "(:districtId IS NULL OR g.districtId = :districtId) AND " +
             "((:depotId IS NULL AND (:depotName IS NULL OR :depotName = '')) OR g.depotId = :depotId OR LOWER(COALESCE(g.depotName, '')) = LOWER(:depotName)) AND " +
@@ -87,6 +88,8 @@ public interface GatewayRepository extends JpaRepository<Gateway, Long> {
             @Param("networkName") String networkName,
             @Param("relaying") Boolean relaying,
             @Param("heardEuis") java.util.Collection<String> heardEuis,
+            @Param("areaScoped") boolean areaScoped,
+            @Param("scopeDepots") java.util.Collection<Long> scopeDepots,
             Pageable pageable
     );
 }

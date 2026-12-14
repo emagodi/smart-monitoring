@@ -172,6 +172,10 @@ public class ChannelService {
                 access != null ? access.getSupplierCode() : u.getSupplierCode(),
                 access != null ? access.getSupplierName() : u.getSupplierName(),
                 access != null ? access.getDepotId() : null,
+                access != null ? access.getRegionId() : null,
+                access != null ? access.getDistrictId() : null,
+                access != null ? access.getScopeLevel() : null,
+                access != null ? access.getScopeDepotIds() : null,
                 auth);
         var previous = SecurityContextHolder.getContext().getAuthentication();
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(principal, null, auth));

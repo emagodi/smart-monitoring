@@ -71,6 +71,7 @@ public class AuthenticationController {
     private final EmailService emailService;
 
     private final UserRepository userRepository;
+    private final com.safalifter.authservice.repository.DepotRepository depotRepository;
     private final RbacAuthorizationService rbacAuthorizationService;
     private final NotificationPreferenceService notificationPreferenceService;
     private final NotificationDirectoryService notificationDirectoryService;
@@ -208,6 +209,10 @@ public class AuthenticationController {
                         .supplierCode(user.getSupplier() != null ? user.getSupplier().getCode() : null)
                         .supplierName(user.getSupplier() != null ? user.getSupplier().getName() : null)
                         .depotId(user.getDepotId())
+                        .regionId(user.getRegionId())
+                        .districtId(user.getDistrictId())
+                        .scopeLevel(scopeLevel(user))
+                        .scopeDepotIds(scopeDepotIds(user))
                         .permissions(user.getRoles() == null ? java.util.Set.of() : user.getRoles().stream()
                                 .filter(r -> r.getStatus() == null || "ACTIVE".equalsIgnoreCase(r.getStatus()))
                                 .flatMap(r -> r.getPermissions().stream())
@@ -219,6 +224,22 @@ public class AuthenticationController {
                 .orElseGet(() -> ResponseEntity.ok(UserAccessResponse.builder()
                         .role(com.safalifter.authservice.enums.Role.USER)
                         .build()));
+    }
+
+    /** Most specific area wins: depot, then district, then region; nothing set means national. */
+    private static String scopeLevel(User user) {
+        if (user.getDepotId() != null) return "DEPOT";
+        if (user.getDistrictId() != null) return "DISTRICT";
+        if (user.getRegionId() != null) return "REGION";
+        return "NATIONAL";
+    }
+
+    /** Depots a user may see: their depot, every depot in their district, or every depot in their region (null = national). */
+    private List<Long> scopeDepotIds(User user) {
+        if (user.getDepotId() != null) return List.of(user.getDepotId());
+        if (user.getDistrictId() != null) return depotRepository.findIdsByDistrictId(user.getDistrictId());
+        if (user.getRegionId() != null) return depotRepository.findIdsByRegionId(user.getRegionId());
+        return null;
     }
 
     @GetMapping("user/id/{id}")

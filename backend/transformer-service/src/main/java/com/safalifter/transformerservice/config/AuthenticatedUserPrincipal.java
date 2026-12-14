@@ -14,6 +14,11 @@ public class AuthenticatedUserPrincipal implements UserDetails {
     private final String supplierCode;
     private final String supplierName;
     private final Long depotId;
+    private final Long regionId;
+    private final Long districtId;
+    private final String scopeLevel;
+    /** Depots the user may see; null = national. */
+    private final java.util.List<Long> scopeDepotIds;
     private final Collection<? extends GrantedAuthority> authorities;
 
     public AuthenticatedUserPrincipal(
@@ -23,6 +28,10 @@ public class AuthenticatedUserPrincipal implements UserDetails {
             String supplierCode,
             String supplierName,
             Long depotId,
+            Long regionId,
+            Long districtId,
+            String scopeLevel,
+            java.util.List<Long> scopeDepotIds,
             Collection<? extends GrantedAuthority> authorities
     ) {
         this.email = email;
@@ -31,6 +40,10 @@ public class AuthenticatedUserPrincipal implements UserDetails {
         this.supplierCode = supplierCode;
         this.supplierName = supplierName;
         this.depotId = depotId;
+        this.regionId = regionId;
+        this.districtId = districtId;
+        this.scopeLevel = scopeLevel;
+        this.scopeDepotIds = scopeDepotIds;
         this.authorities = authorities;
     }
 

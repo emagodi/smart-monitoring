@@ -127,13 +127,14 @@ public class TransformerServiceImpl implements TransformerService {
 
     @Override
     public List<TransformerResponse> getAssignmentOptions() {
-        Long depotId = accessScopeService.getCurrentDepotId();
-        List<Transformer> all = depotId != null ? transformerRepository.findByDepotId(depotId) : transformerRepository.findAll();
+        List<Transformer> all = accessScopeService.isDepotScoped()
+                ? transformerRepository.findByDepotIdIn(accessScopeService.scopeDepotParam()) : transformerRepository.findAll();
         return all.stream().map(this::toResponse).toList();
     }
 
     @Override
     public List<TransformerResponse> listByDepotId(Long depotId) {
+        if (!accessScopeService.canSeeDepot(depotId)) return List.of();   // outside the caller's region / district / depot
         String supplierCode = accessScopeService.getCurrentSupplierCode();
         List<Transformer> transformers = supplierCode != null
                 ? listScopedTransformers().stream()
@@ -186,9 +187,9 @@ public class TransformerServiceImpl implements TransformerService {
 
     private List<Transformer> listScopedTransformers() {
         String supplierCode = accessScopeService.getCurrentSupplierCode();
-        Long depotId = accessScopeService.getCurrentDepotId();
         if (supplierCode == null) {
-            return depotId != null ? transformerRepository.findByDepotId(depotId) : transformerRepository.findAll();
+            return accessScopeService.isDepotScoped()
+                    ? transformerRepository.findByDepotIdIn(accessScopeService.scopeDepotParam()) : transformerRepository.findAll();
         }
 
         LinkedHashMap<Long, Transformer> visible = new LinkedHashMap<>();
@@ -211,7 +212,7 @@ public class TransformerServiceImpl implements TransformerService {
         return (supplierCode != null
                 ? transformerRepository.findById(id).filter(transformer -> isVisibleToSupplier(transformer, supplierCode))
                 : transformerRepository.findById(id))
-                .filter(t -> accessScopeService.getCurrentDepotId() == null || accessScopeService.getCurrentDepotId().equals(t.getDepotId()))
+                .filter(t -> accessScopeService.canSeeDepot(t.getDepotId()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Transformer with id " + id + " not found"));
     }
 

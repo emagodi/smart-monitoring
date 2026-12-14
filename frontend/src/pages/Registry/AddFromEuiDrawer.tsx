@@ -160,7 +160,7 @@ export default function AddFromEuiDrawer({ open, initialEui, geo, onClose, onCre
     <Modal isOpen={open} onClose={onClose} variant="drawer" showCloseButton={false}>
       <div className="flex h-full flex-col bg-slate-50/60 dark:bg-slate-950">
         {/* Header */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-[#0a2a6b] to-[#0b4fc4] px-6 pb-5 pt-5 text-white">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-6 pb-5 pt-5 text-white">
           <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-emerald-400/15 blur-3xl" />
           <div className="relative flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">

@@ -70,8 +70,7 @@ public class LifecycleService {
         if (in == null || in.depotId() == null && in.regionId() == null) bad("Choose the region and depot that must give the green light");
         if (in.plannedDate() == null) bad("Choose the planned installation date");
         if (in.items() == null || in.items().isEmpty()) bad("Add at least one transformer or site");
-        Long depot = scope.getCurrentDepotId();
-        if (depot != null && in.depotId() != null && !depot.equals(in.depotId())) forbidden("You can only raise requests for your own depot");
+        if (in.depotId() != null && !scope.canSeeDepot(in.depotId())) forbidden("You can only raise requests for depots in your area");
         String supplier = scope.isSupplierScoped() ? scope.getCurrentSupplierCode() : trim(in.supplierCode());
         String supplierName = scope.isSupplierScoped() ? scope.getCurrentSupplierName() : trim(in.supplierName());
         LocalDateTime now = LocalDateTime.now();
@@ -221,7 +220,7 @@ public class LifecycleService {
 
     private void scopeRequests(List<String> where, MapSqlParameterSource p) {
         if (scope.isSupplierScoped()) { where.add("LOWER(r.supplier_code) = LOWER(:scopeSup)"); p.addValue("scopeSup", scope.getCurrentSupplierCode()); }
-        if (scope.getCurrentDepotId() != null) { where.add("r.depot_id = :scopeDepot"); p.addValue("scopeDepot", scope.getCurrentDepotId()); }
+        if (scope.isDepotScoped()) { where.add("r.depot_id IN (:scopeDepots)"); p.addValue("scopeDepots", scope.scopeDepotParam()); }
     }
 
     // ------------------------------------------------------------------ installations
@@ -421,15 +420,14 @@ public class LifecycleService {
     /** Partners see only the installations they did; depot users only their depot's. */
     private void scopeInstallations(List<String> where, MapSqlParameterSource p) {
         if (scope.isSupplierScoped()) { where.add("LOWER(ti.supplier_code) = LOWER(:scopeSup)"); p.addValue("scopeSup", scope.getCurrentSupplierCode()); }
-        if (scope.getCurrentDepotId() != null) { where.add("ti.depot_id = :scopeDepot"); p.addValue("scopeDepot", scope.getCurrentDepotId()); }
+        if (scope.isDepotScoped()) { where.add("ti.depot_id IN (:scopeDepots)"); p.addValue("scopeDepots", scope.scopeDepotParam()); }
     }
 
     private Map<String, Object> transformerScoped(long id) {
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT id, name, transformer_number, depot_id, supplier_code FROM transformers WHERE id = :id", Map.of("id", id));
         if (rows.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Transformer " + id + " not found");
         Map<String, Object> t = rows.get(0);
-        Long depot = scope.getCurrentDepotId();
-        if (depot != null && t.get("depot_id") != null && !depot.equals(((Number) t.get("depot_id")).longValue())) forbidden("That transformer is not in your depot");
+        if (t.get("depot_id") != null && !scope.canSeeDepot(((Number) t.get("depot_id")).longValue())) forbidden("That transformer is not in your area");
         return t;
     }
 
@@ -705,7 +703,7 @@ public class LifecycleService {
         MapSqlParameterSource p = new MapSqlParameterSource("types", types).addValue("since", Timestamp.valueOf(LocalDateTime.now().minusDays(7)));
         List<String> where = new ArrayList<>(List.of("e.event_type IN (:types)", "e.created_at >= :since"));
         if (partner) { where.add("LOWER(COALESCE(ti.supplier_code, r.supplier_code)) = LOWER(:scopeSup)"); p.addValue("scopeSup", scope.getCurrentSupplierCode()); }
-        if (scope.getCurrentDepotId() != null) { where.add("COALESCE(ti.depot_id, r.depot_id) = :scopeDepot"); p.addValue("scopeDepot", scope.getCurrentDepotId()); }
+        if (scope.isDepotScoped()) { where.add("COALESCE(ti.depot_id, r.depot_id) IN (:scopeDepots)"); p.addValue("scopeDepots", scope.scopeDepotParam()); }
         try {
             return jdbc.queryForList("""
                     SELECT e.id, e.event_type, e.note, e.created_at, e.installation_id, e.request_id, t.name AS transformer_name,

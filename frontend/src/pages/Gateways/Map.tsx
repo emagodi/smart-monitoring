@@ -626,7 +626,7 @@ function GatewayPanel({
       <div className="border-t border-slate-200/80 p-3 dark:border-slate-800">
         <Link
           to={`/gateways?open=${id}`}
-          className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0a2a6b] to-[#0b4fc4] text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:brightness-110"
+          className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#006aa6] to-[#007cbe] text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:brightness-110"
         >
           Full details <ArrowUpRight className="h-4 w-4" />
         </Link>

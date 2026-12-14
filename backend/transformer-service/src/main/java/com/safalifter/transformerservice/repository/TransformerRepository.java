@@ -8,6 +8,7 @@ import java.util.Optional;
 
 public interface TransformerRepository extends JpaRepository<Transformer, Long> {
     List<Transformer> findByDepotId(Long depotId);
+    List<Transformer> findByDepotIdIn(java.util.Collection<Long> depotIds);
     Optional<Transformer> findByDepotIdAndName(Long depotId, String name);
     List<Transformer> findAllBySupplierCode(String supplierCode);
     Optional<Transformer> findByIdAndSupplierCode(Long id, String supplierCode);

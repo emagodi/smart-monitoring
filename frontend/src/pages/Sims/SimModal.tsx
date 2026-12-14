@@ -257,7 +257,7 @@ export function SimModal({
       <button type="button" aria-label="Close" className="absolute inset-0 bg-slate-950/55 backdrop-blur-sm" onClick={() => !submitting && onClose()} />
       <div className="relative flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[26px] bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-[26px] dark:bg-slate-950">
         {/* Header */}
-        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-slate-950 via-[#0a2a6b] to-[#0b4fc4] px-5 pb-4 pt-4 text-white">
+        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-5 pb-4 pt-4 text-white">
           <div className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-red-500/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 left-10 h-40 w-40 rounded-full bg-sky-400/20 blur-3xl" />
           <div className="relative flex items-start gap-3">
@@ -454,7 +454,7 @@ export function SimModal({
               type="button"
               onClick={() => void submit()}
               disabled={submitting || loadingReveal}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-[#0b4fc4] px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-[#007cbe] px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110 disabled:opacity-60"
             >
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : isEdit ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
               {submitting ? "Saving…" : isEdit ? "Save changes" : "Add SIM"}
@@ -520,7 +520,7 @@ function ChoiceGroup({
               title={o.hint}
               aria-pressed={on}
               className={`flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs ring-1 transition ${
-                on ? "bg-gradient-to-br from-blue-600 to-[#0b4fc4] font-semibold text-white ring-blue-600 shadow-sm shadow-blue-600/25" : "bg-white text-slate-700 ring-slate-200 hover:ring-blue-300 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-700"
+                on ? "bg-gradient-to-br from-blue-600 to-[#007cbe] font-semibold text-white ring-blue-600 shadow-sm shadow-blue-600/25" : "bg-white text-slate-700 ring-slate-200 hover:ring-blue-300 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-700"
               }`}
             >
               <span className={`h-2 w-2 shrink-0 rounded-full ${on ? "bg-white" : o.dot}`} />

@@ -91,6 +91,9 @@ public class InsightsService {
         out.put("scopeSupplierCode", accessScopeService.getCurrentSupplierCode());
         out.put("scopeSupplierName", accessScopeService.getCurrentSupplierName());
         out.put("scopeDepotId", accessScopeService.getCurrentDepotId());
+        out.put("scopeLevel", accessScopeService.getScopeLevel());
+        out.put("scopeRegionId", accessScopeService.getCurrentRegionId());
+        out.put("scopeDistrictId", accessScopeService.getCurrentDistrictId());
         out.put("totals", totals);
         out.put("partners", partnerList);
         out.put("depots", depotList);

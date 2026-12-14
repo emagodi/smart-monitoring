@@ -170,16 +170,16 @@ public class AlertStateService {
         }
     }
 
-    public List<TransformerAlertStateResponse> list(String supplierCode, Long depotId, boolean openOnly) {
+    public List<TransformerAlertStateResponse> list(String supplierCode, List<Long> depotIds, boolean openOnly) {
         MapSqlParameterSource params = new MapSqlParameterSource();
         List<String> clauses = new ArrayList<>();
         if (supplierCode != null && !supplierCode.isBlank()) {
             clauses.add("s.supplier_code = :supplierCode");
             params.addValue("supplierCode", supplierCode);
         }
-        if (depotId != null) {
-            clauses.add("s.depot_id = :depotId");
-            params.addValue("depotId", depotId);
+        if (depotIds != null) {
+            clauses.add("s.depot_id IN (:depotIds)");
+            params.addValue("depotIds", depotIds.isEmpty() ? List.of(-1L) : depotIds);
         }
         if (openOnly) {
             clauses.add("s.open_alert_count > 0");

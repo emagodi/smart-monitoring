@@ -50,8 +50,7 @@ public class GatewayService {
 
     @Transactional(readOnly = true)
     public GatewaySummaryResponse getSummary() {
-        Long scopeDepot = accessScopeService.getCurrentDepotId();
-        if (scopeDepot != null) return depotSummary(scopeDepot);
+        if (accessScopeService.isDepotScoped()) return areaSummary();
         Map<GatewayStatus, Long> counts = new EnumMap<>(GatewayStatus.class);
         for (GatewayStatus s : GatewayStatus.values()) counts.put(s, 0L);
         List<Object[]> raw = gatewayRepository.countByEffectiveStatus();
@@ -76,10 +75,10 @@ public class GatewayService {
                 .build();
     }
 
-    /** Depot users: the same counts, for the gateways assigned to their depot only. */
-    private GatewaySummaryResponse depotSummary(Long depotId) {
+    /** Region / district / depot users: the same counts, for the gateways in their area only. */
+    private GatewaySummaryResponse areaSummary() {
         List<GatewayResponse> mine = gatewayRepository.findAll().stream()
-                .filter(g -> depotId.equals(g.getDepotId()))
+                .filter(g -> accessScopeService.canSeeDepot(g.getDepotId()))
                 .map(this::toResponse)
                 .toList();
         Map<String, Long> counts = new java.util.HashMap<>();
@@ -103,8 +102,7 @@ public class GatewayService {
 
     /** Depot users only reach gateways assigned to their depot (404 otherwise, so ids are not probed). */
     private Gateway inScope(Gateway g) {
-        Long scopeDepot = accessScopeService.getCurrentDepotId();
-        if (scopeDepot != null && !scopeDepot.equals(g.getDepotId())) {
+        if (!accessScopeService.canSeeDepot(g.getDepotId())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Gateway not found");
         }
         return g;
@@ -117,7 +115,7 @@ public class GatewayService {
                 filter.getStatus(),
                 filter.getRegionId(),
                 filter.getDistrictId(),
-                accessScopeService.getCurrentDepotId() != null ? accessScopeService.getCurrentDepotId() : filter.getDepotId(),
+                filter.getDepotId(),
                 filter.getNetworkId(),
                 filter.getModel(),
                 filter.getSearch(),
@@ -131,6 +129,8 @@ public class GatewayService {
                 filter.getNetworkName(),
                 filter.getRelaying(),
                 filter.getRelaying() != null ? gatewayLinkService.heardGatewayEuis() : List.of("-"),
+                accessScopeService.isDepotScoped(),
+                accessScopeService.scopeDepotParam(),
                 pageable
         ).map(this::toResponse);
     }
@@ -271,10 +271,9 @@ public class GatewayService {
     public List<GatewayMapPointResponse> getMapPoints() {
         forbidSupplier();
         List<Gateway> gateways = gatewayRepository.findAllMapPoints();
-        Long scopeDepot = accessScopeService.getCurrentDepotId();
         List<GatewayMapPointResponse> result = new ArrayList<>();
         for (Gateway g : gateways) {
-            if (scopeDepot != null && !scopeDepot.equals(g.getDepotId())) continue;
+            if (!accessScopeService.canSeeDepot(g.getDepotId())) continue;
             if (g.getLatitude() == null || g.getLongitude() == null) continue;
             if (BigDecimal.ZERO.equals(g.getLatitude()) && BigDecimal.ZERO.equals(g.getLongitude())) continue;
             String msisdn = resolveActiveAssignedMsisdn(g.getId());

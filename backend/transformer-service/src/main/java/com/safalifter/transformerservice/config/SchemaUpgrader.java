@@ -494,6 +494,7 @@ public class SchemaUpgrader implements ApplicationRunner, org.springframework.be
                         KEY idx_mobile_user (user_email)
                     ) ENGINE = InnoDB
                     """));
+            changes += step("mobile devices area scope", () -> addColumn("mobile_devices", "scope_depots", "VARCHAR(2048) NULL"));
             changes += step("gateway change log (audit trail)", () -> createTable("gateway_change_log", """
                     CREATE TABLE IF NOT EXISTS gateway_change_log (
                         id BIGINT NOT NULL AUTO_INCREMENT,

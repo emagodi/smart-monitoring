@@ -6,7 +6,7 @@ export default function AckGuide() {
     <section className="ui-panel overflow-hidden">
       <div className="flex flex-col gap-2 border-b border-slate-200/80 bg-gradient-to-r from-slate-50 to-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
         <div className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-[#0a2a6b] to-[#0b4fc4] text-white shadow-sm shadow-blue-600/30">
+          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-[#006aa6] to-[#007cbe] text-white shadow-sm shadow-blue-600/30">
             <MonitorSmartphone className="h-5 w-5" />
           </span>
           <div>

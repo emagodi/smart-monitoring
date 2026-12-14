@@ -210,7 +210,7 @@ export function GatewayDetailSheet({
       <button type="button" aria-label="Close" className="absolute inset-0 bg-slate-950/55 backdrop-blur-sm" onClick={onClose} />
       <div className="relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[26px] bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-[28px] dark:bg-slate-950">
         {/* ------------------------------------------------ header */}
-        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-slate-950 via-[#0a2a6b] to-[#0b4fc4] px-4 pb-4 pt-4 text-white sm:px-6 sm:pt-5">
+        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-4 pb-4 pt-4 text-white sm:px-6 sm:pt-5">
           <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-red-500/25 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/4 h-52 w-52 rounded-full bg-sky-400/20 blur-3xl" />
           <div className="relative flex items-start gap-3 sm:gap-4">
@@ -219,7 +219,7 @@ export function GatewayDetailSheet({
               <span className={`relative flex h-full w-full items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ring-1 ring-white/20 ${s.tile}`}>
                 <Router className="h-6 w-6 sm:h-7 sm:w-7" />
               </span>
-              {g.effectiveStatus === "ONLINE" ? <span className="absolute -right-1 -top-1 h-3 w-3 animate-pulse rounded-full bg-emerald-300 ring-2 ring-[#0a2a6b]" /> : null}
+              {g.effectiveStatus === "ONLINE" ? <span className="absolute -right-1 -top-1 h-3 w-3 animate-pulse rounded-full bg-emerald-300 ring-2 ring-[#006aa6]" /> : null}
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-200/80">LoRaWAN gateway</p>
@@ -302,7 +302,7 @@ export function GatewayDetailSheet({
                 type="button"
                 onClick={() => setTab(t.k)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
-                  on ? "bg-gradient-to-r from-blue-600 to-[#0b4fc4] text-white shadow-md shadow-blue-600/25" : "text-slate-600 hover:bg-slate-100 hover:text-blue-700 dark:text-slate-300 dark:hover:bg-slate-900"
+                  on ? "bg-gradient-to-r from-blue-600 to-[#007cbe] text-white shadow-md shadow-blue-600/25" : "text-slate-600 hover:bg-slate-100 hover:text-blue-700 dark:text-slate-300 dark:hover:bg-slate-900"
                 }`}
               >
                 {t.icon}
@@ -464,7 +464,7 @@ export function GatewayDetailSheet({
                 </div>
               ) : (
                 <div className="relative overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-red-50 p-6 text-center dark:border-blue-500/20 dark:from-blue-500/10 dark:via-slate-950 dark:to-red-500/10">
-                  <div className="mx-auto mb-3 flex h-20 w-16 items-center justify-center rounded-xl rounded-tr-[22px] bg-gradient-to-br from-blue-600 via-[#0b4fc4] to-red-500 shadow-xl shadow-blue-600/25">
+                  <div className="mx-auto mb-3 flex h-20 w-16 items-center justify-center rounded-xl rounded-tr-[22px] bg-gradient-to-br from-blue-600 via-[#007cbe] to-[#ed1c24] shadow-xl shadow-blue-600/25">
                     <span className="h-6 w-8 rounded-md bg-gradient-to-br from-amber-200 to-amber-400 ring-1 ring-amber-500/40" />
                   </div>
                   <h4 className="text-base font-semibold text-slate-900 dark:text-slate-50">No SIM card in this gateway</h4>
@@ -598,7 +598,7 @@ function Timeline({ items }: { items: Array<{ label: string; at?: string | null;
 
 function SimCardVisual({ a }: { a: DetailSim }) {
   return (
-    <div className="relative aspect-[1.6] w-full overflow-hidden rounded-[22px] rounded-tr-[46px] bg-gradient-to-br from-slate-950 via-[#0a2a6b] to-[#0b4fc4] p-5 text-white shadow-xl shadow-blue-900/30">
+    <div className="relative aspect-[1.6] w-full overflow-hidden rounded-[22px] rounded-tr-[46px] bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] p-5 text-white shadow-xl shadow-blue-900/30">
       <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-red-500/30 blur-2xl" />
       <div className="pointer-events-none absolute -bottom-12 -left-6 h-36 w-36 rounded-full bg-sky-400/25 blur-2xl" />
       <div className="relative flex h-full flex-col justify-between">
@@ -672,7 +672,7 @@ function GradientBtn({ children, onClick, icon }: { children: ReactNode; onClick
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-[#0b4fc4] to-red-500 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110"
+      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-[#007cbe] to-[#ed1c24] px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110"
     >
       {icon}
       {children}

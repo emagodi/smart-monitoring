@@ -249,7 +249,7 @@ export default function UserProfiles() {
       <PageMeta title="My profile | Transformer Monitoring System" description="Your account, security and alert delivery preferences." />
       <div className="space-y-4">
         {/* Identity banner */}
-        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-slate-950 via-[#0a2a6b] to-[#0b4fc4] p-6 text-white">
+        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] p-6 text-white">
           <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
           <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -258,7 +258,7 @@ export default function UserProfiles() {
                 <div className="flex h-20 w-20 items-center justify-center rounded-[26px] bg-gradient-to-br from-sky-400 to-indigo-600 text-2xl font-bold shadow-[0_18px_40px_-12px_rgba(56,189,248,0.6)] ring-4 ring-white/15">
                   {initials || "?"}
                 </div>
-                <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 ring-4 ring-[#0a2a6b]" title={user?.status || "Active"}>
+                <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 ring-4 ring-[#006aa6]" title={user?.status || "Active"}>
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </span>
               </div>

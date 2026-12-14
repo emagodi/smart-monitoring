@@ -50,7 +50,7 @@ public class AnalyticsService {
         List<String> where = new ArrayList<>(List.of("a.created_at >= :from", "a.created_at < :to", "a.is_alert = 1"));
         MapSqlParameterSource p = new MapSqlParameterSource().addValue("from", Date.valueOf(f)).addValue("to", Date.valueOf(t.plusDays(1)));
         if (scope.isSupplierScoped()) { where.add("LOWER(a.supplier_code) = LOWER(:scopeSup)"); p.addValue("scopeSup", scope.getCurrentSupplierCode()); }
-        if (scope.getCurrentDepotId() != null) { where.add("a.depot_id = :scopeDepot"); p.addValue("scopeDepot", scope.getCurrentDepotId()); }
+        if (scope.isDepotScoped()) { where.add("a.depot_id IN (:scopeDepots)"); p.addValue("scopeDepots", scope.scopeDepotParam()); }
         if (depotIds != null && !depotIds.isEmpty()) { where.add("a.depot_id IN (:dids)"); p.addValue("dids", depotIds); }
         if (supplier != null && !supplier.isBlank() && !scope.isSupplierScoped()) { where.add("LOWER(a.supplier_code) = LOWER(:sup)"); p.addValue("sup", supplier); }
         if (outcome != null && !outcome.isBlank()) {
@@ -82,7 +82,7 @@ public class AnalyticsService {
         try {
             List<String> fw = new ArrayList<>(List.of("f.reported_at >= :from", "f.reported_at < :to"));
             if (scope.isSupplierScoped()) fw.add("LOWER(f.supplier_code) = LOWER(:scopeSup)");
-            if (scope.getCurrentDepotId() != null) fw.add("f.depot_id = :scopeDepot");
+            if (scope.isDepotScoped()) fw.add("f.depot_id IN (:scopeDepots)");
             if (depotIds != null && !depotIds.isEmpty()) fw.add("f.depot_id IN (:dids)");
             if (supplier != null && !supplier.isBlank() && !scope.isSupplierScoped()) fw.add("LOWER(f.supplier_code) = LOWER(:sup)");
             out.put("faults", jdbc.queryForList("""

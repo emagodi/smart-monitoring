@@ -1002,7 +1002,7 @@ export default function Users() {
       >
         <div className="flex max-h-[94vh] flex-col bg-white dark:bg-slate-950">
           {/* Header: same blue hero as every page */}
-          <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-[#0a2a6b] to-[#0b4fc4] px-6 py-4 text-white">
+          <div className="relative overflow-hidden bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-6 py-4 text-white">
             <div className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-sky-400/20 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-red-400/10 blur-3xl" />
             <div className="relative flex items-start justify-between gap-4">
@@ -1240,7 +1240,7 @@ export default function Users() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex h-10 min-w-[150px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0a2a6b] to-[#0b4fc4] px-5 text-sm font-semibold text-white shadow-lg shadow-blue-700/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-10 min-w-[150px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#006aa6] to-[#007cbe] px-5 text-sm font-semibold text-white shadow-lg shadow-blue-700/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : activeUser ? <Check className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
                   {saving ? "Saving…" : activeUser ? "Save changes" : "Create user"}

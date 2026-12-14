@@ -61,12 +61,14 @@ public class MobilePushService {
         }
         Timestamp now = Timestamp.valueOf(LocalDateTime.now());
         jdbc.update("""
-                INSERT INTO mobile_devices (expo_token, user_email, depot_id, supplier_code, can_ack, platform, app_version, device_name, enabled, created_at, last_seen_at)
-                VALUES (:t, :e, :d, :s, :a, :p, :v, :n, 1, :now, :now)
-                ON DUPLICATE KEY UPDATE user_email = :e, depot_id = :d, supplier_code = :s, can_ack = :a, platform = :p, app_version = :v,
+                INSERT INTO mobile_devices (expo_token, user_email, depot_id, scope_depots, supplier_code, can_ack, platform, app_version, device_name, enabled, created_at, last_seen_at)
+                VALUES (:t, :e, :d, :sd, :s, :a, :p, :v, :n, 1, :now, :now)
+                ON DUPLICATE KEY UPDATE user_email = :e, depot_id = :d, scope_depots = :sd, supplier_code = :s, can_ack = :a, platform = :p, app_version = :v,
                     device_name = :n, enabled = 1, last_seen_at = :now""",
                 new MapSqlParameterSource().addValue("t", in.expoPushToken().trim()).addValue("e", email.toLowerCase())
-                        .addValue("d", scope.getCurrentDepotId()).addValue("s", scope.isSupplierScoped() ? scope.getCurrentSupplierCode() : null)
+                        .addValue("d", scope.getCurrentDepotId())
+                        .addValue("sd", scope.getScopeDepotIds() == null ? null
+                                : scope.getScopeDepotIds().stream().map(String::valueOf).collect(java.util.stream.Collectors.joining(","))).addValue("s", scope.isSupplierScoped() ? scope.getCurrentSupplierCode() : null)
                         .addValue("a", scope.hasPermission("response.acknowledge"))
                         .addValue("p", cut(in.platform(), 16)).addValue("v", cut(in.appVersion(), 32)).addValue("n", cut(in.deviceName(), 128))
                         .addValue("now", now));
@@ -116,7 +118,7 @@ public class MobilePushService {
         }
     }
 
-    /** On-duty staff of the depot; if none, everyone who can acknowledge in that depot or nationally. */
+    /** On-duty staff of the depot; if none, everyone who can acknowledge for that depot (its depot, district or region users) or nationally. */
     private List<String> recipients(Long depotId) {
         List<String> onDuty = depotId == null ? List.of() : jdbc.queryForList("""
                 SELECT DISTINCT md.expo_token FROM mobile_devices md
@@ -125,7 +127,8 @@ public class MobilePushService {
         if (!onDuty.isEmpty()) return onDuty;
         return jdbc.queryForList("""
                 SELECT DISTINCT expo_token FROM mobile_devices
-                 WHERE enabled = 1 AND can_ack = 1 AND supplier_code IS NULL AND (depot_id IS NULL OR depot_id = :d)""",
+                 WHERE enabled = 1 AND can_ack = 1 AND supplier_code IS NULL
+                   AND ((scope_depots IS NULL AND (depot_id IS NULL OR depot_id = :d)) OR FIND_IN_SET(:d, scope_depots) > 0)""",
                 new MapSqlParameterSource("d", depotId), String.class);
     }
 

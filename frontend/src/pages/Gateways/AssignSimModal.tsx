@@ -124,7 +124,7 @@ export function AssignSimModal({
     <div className="fixed inset-0 z-[100001] flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true">
       <button type="button" aria-label="Close" className="absolute inset-0 bg-slate-950/55 backdrop-blur-sm" onClick={() => !busy && onClose()} />
       <div className="relative flex max-h-[94dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[26px] bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-[26px] dark:bg-slate-950">
-        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-slate-950 via-[#0a2a6b] to-[#0b4fc4] px-5 py-4 text-white">
+        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-5 py-4 text-white">
           <div className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-red-500/25 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 left-8 h-40 w-40 rounded-full bg-sky-400/20 blur-3xl" />
           <div className="relative flex items-start gap-3">
@@ -196,7 +196,7 @@ export function AssignSimModal({
                         on ? "bg-gradient-to-r from-blue-50 via-white to-red-50 ring-2 ring-blue-500 shadow-md shadow-blue-600/10 dark:from-blue-500/15 dark:via-slate-950 dark:to-red-500/10" : "bg-white ring-slate-200 hover:ring-blue-300 dark:bg-slate-900 dark:ring-slate-800"
                       }`}
                     >
-                      <span className="relative flex h-10 w-8 shrink-0 items-center justify-center rounded-md rounded-tr-xl bg-gradient-to-br from-blue-600 via-[#0b4fc4] to-red-500 shadow-sm">
+                      <span className="relative flex h-10 w-8 shrink-0 items-center justify-center rounded-md rounded-tr-xl bg-gradient-to-br from-blue-600 via-[#007cbe] to-[#ed1c24] shadow-sm">
                         <span className="h-3 w-4 rounded-sm bg-gradient-to-br from-amber-200 to-amber-400" />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -233,7 +233,7 @@ export function AssignSimModal({
                       key={n}
                       type="button"
                       onClick={() => setSlot(n)}
-                      className={`h-9 w-11 rounded-lg text-sm font-semibold transition ${slot === n ? "bg-gradient-to-br from-blue-600 to-[#0b4fc4] text-white shadow-sm shadow-blue-600/25" : "text-slate-600 hover:text-blue-700 dark:text-slate-300"}`}
+                      className={`h-9 w-11 rounded-lg text-sm font-semibold transition ${slot === n ? "bg-gradient-to-br from-blue-600 to-[#007cbe] text-white shadow-sm shadow-blue-600/25" : "text-slate-600 hover:text-blue-700 dark:text-slate-300"}`}
                     >
                       {n}
                     </button>
@@ -280,7 +280,7 @@ export function AssignSimModal({
                 type="button"
                 disabled={!selected || busy || Boolean(codeErr)}
                 onClick={() => void submit()}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-[#0b4fc4] to-red-500 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-[#007cbe] to-[#ed1c24] px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
               >
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Link2 className="h-4 w-4" />}
                 {busy ? "Assigning…" : "Assign SIM"}

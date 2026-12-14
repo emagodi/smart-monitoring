@@ -259,15 +259,12 @@ public class RegistryService {
         MapSqlParameterSource p = new MapSqlParameterSource();
         List<String> where = new ArrayList<>();
         String supplier = accessScopeService.getCurrentSupplierCode();
-        Long depot = accessScopeService.getCurrentDepotId();
         if (supplier != null) {
             where.add("(t.supplier_code = :supplier OR EXISTS (SELECT 1 FROM controllers sc WHERE sc.transformer_id = t.id AND sc.supplier_code = :supplier))");
             p.addValue("supplier", supplier);
         }
-        if (depot != null) {
-            where.add("t.depot_id = :depot");
-            p.addValue("depot", depot);
-        }
+        String area = accessScopeService.depotCondition("t.depot_id", p);
+        if (area != null) where.add(area);
         if (onlyTransformerId != null) {
             where.add("t.id = :tid");
             p.addValue("tid", onlyTransformerId);
@@ -414,10 +411,9 @@ public class RegistryService {
         return registry(transformerId).stream().findFirst().orElse(null);
     }
 
-    /** Depot users may only change links on their own depot's transformers. */
+    /** Region / district / depot users may only change links on transformers in their area. */
     private void requireInDepot(Transformer t) {
-        Long depot = accessScopeService.getCurrentDepotId();
-        if (depot != null && !depot.equals(t.getDepotId())) {
+        if (!accessScopeService.canSeeDepot(t.getDepotId())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Transformer not found");
         }
     }
