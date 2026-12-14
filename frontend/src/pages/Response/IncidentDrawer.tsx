@@ -7,6 +7,7 @@ import {
   ClipboardCopy,
   Clock3,
   ExternalLink,
+  Flag,
   Loader2,
   MapPin,
   Navigation,
@@ -71,14 +72,15 @@ type Props = {
   onChanged: () => void;
 };
 
+// The same four steps as the mobile app; sending a vehicle is optional and shows under "Vehicles".
 const STEPS: Array<{ key: string; label: string; at: (c: BoardCase) => string | null | undefined }> = [
   { key: "detected", label: "Detected", at: (c) => c.alert.createdAt },
   { key: "ack", label: "Acknowledged", at: (c) => c.alert.acknowledgedAt },
-  { key: "dispatch", label: "Dispatched", at: (c) => c.alert.dispatchedAt },
-  { key: "enroute", label: "En route", at: (c) => c.alert.enRouteAt },
-  { key: "scene", label: "On scene", at: (c) => c.alert.onSceneAt },
+  { key: "scene", label: "On site", at: (c) => c.alert.onSceneAt },
   { key: "closed", label: "Closed", at: (c) => c.alert.closedAt || c.alert.resolvedAt || c.alert.falseAlarmAt },
 ];
+
+const directionsUrl = (lat: number, lng: number) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 
 export default function IncidentDrawer({ item, vehicles, onClose, onChanged }: Props) {
   const { token, hasPermission } = useAuth();
@@ -168,7 +170,18 @@ export default function IncidentDrawer({ item, vehicles, onClose, onChanged }: P
   };
 
   const acknowledge = () =>
-    run("ack", () => axios.post(`${API_BASE_URL}/api/v1/response/cases/${alert.id}/acknowledge`, { note: note || undefined }, { headers }), "Acknowledged");
+    run("ack", () => axios.post(`${API_BASE_URL}/api/v1/response/cases/${alert.id}/acknowledge`, { note: note || undefined }, { headers }), "Acknowledged. The team can see you are on it.");
+
+  // Same call as the mobile app's "We are on site": no vehicle needed.
+  const onSite = () =>
+    run(
+      "scene",
+      async () => {
+        await axios.post(`${API_BASE_URL}/api/v1/response/cases/${alert.id}/on-scene`, { note: note || "On site (web)" }, { headers });
+        setNote("");
+      },
+      "Marked: team on site."
+    );
 
   const dispatch = (force = false) =>
     run(
@@ -236,7 +249,7 @@ export default function IncidentDrawer({ item, vehicles, onClose, onChanged }: P
     <Modal isOpen={Boolean(item)} onClose={onClose} variant="drawer" className="max-w-2xl">
       <div className="flex h-full min-h-0 flex-col">
         {/* Header */}
-        <div className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900 px-6 pb-5 pt-6 text-white dark:border-slate-800">
+        <div className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] px-6 pb-5 pt-6 text-white dark:border-slate-800">
           <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-red-500/20 blur-3xl" />
           <div className="relative flex items-start gap-4 pr-12">
             <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-lg ${ev.tone}`}>{ev.icon}</div>
@@ -264,7 +277,7 @@ export default function IncidentDrawer({ item, vehicles, onClose, onChanged }: P
           </div>
 
           {/* Lifecycle stepper */}
-          <ol className="relative mt-5 grid grid-cols-6 gap-1">
+          <ol className="relative mt-5 grid grid-cols-4 gap-1">
             {STEPS.map((step, i) => {
               const at = step.at(item);
               const done = Boolean(at);
@@ -452,17 +465,53 @@ export default function IncidentDrawer({ item, vehicles, onClose, onChanged }: P
                 className="w-full rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
               />
 
-              {status === "NEW" && canAck ? (
-                <PrimaryBtn onClick={acknowledge} busy={busy === "ack"} icon={<UserCheck className="h-4 w-4" />}>
-                  Acknowledge alert
-                </PrimaryBtn>
-              ) : null}
+              {/* The mobile app's buttons, in the same order */}
+              <div className="grid gap-2">
+                {status === "NEW" && canAck ? (
+                  <PrimaryBtn onClick={acknowledge} busy={busy === "ack"} icon={<UserCheck className="h-4 w-4" />} tone="red">
+                    Acknowledge
+                  </PrimaryBtn>
+                ) : null}
+                {status !== "NEW" && status !== "ON_SCENE" && canAck ? (
+                  <PrimaryBtn onClick={onSite} busy={busy === "scene"} icon={<MapPin className="h-4 w-4" />} tone="blue">
+                    We are on site
+                  </PrimaryBtn>
+                ) : null}
+                {canClose ? (
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById("close-incident")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                    className={`inline-flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
+                      status === "ON_SCENE"
+                        ? "border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700"
+                        : "border-slate-200 bg-white text-slate-800 hover:border-blue-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    }`}
+                  >
+                    <Flag className="h-4 w-4" /> Close with outcome
+                  </button>
+                ) : null}
+                {alert.lat != null && alert.lng != null ? (
+                  <a
+                    href={directionsUrl(Number(alert.lat), Number(alert.lng))}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-blue-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  >
+                    <Navigation className="h-4 w-4" /> Directions to site
+                  </a>
+                ) : null}
+              </div>
 
-              {canDispatch ? (
-                <div className="space-y-2 rounded-2xl bg-slate-50 p-3 dark:bg-slate-900/60">
-                  <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                    {current ? "Send another vehicle" : "Dispatch a response vehicle"}
-                  </label>
+              {/* Optional: send a registered response vehicle (only when the fleet has any) */}
+              {canDispatch && vehicleOptions.length > 0 ? (
+                <details className="group rounded-2xl bg-slate-50 p-3 dark:bg-slate-900/60" open={Boolean(current)}>
+                  <summary className="cursor-pointer list-none text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Truck className="h-4 w-4 text-blue-600" />
+                      {current ? "Send another vehicle" : "Send a response vehicle (optional)"}
+                    </span>
+                  </summary>
+                  <div className="mt-2 space-y-2">
                   <select
                     value={vehicleId}
                     onChange={(e) => setVehicleId(e.target.value ? Number(e.target.value) : "")}
@@ -497,11 +546,12 @@ export default function IncidentDrawer({ item, vehicles, onClose, onChanged }: P
                   >
                     {selectedVehicle?.status === "DISPATCHED" ? "Reassign busy vehicle" : "Dispatch vehicle"}
                   </PrimaryBtn>
-                </div>
+                  </div>
+                </details>
               ) : null}
 
               {canClose ? (
-                <div className="space-y-2 rounded-2xl bg-slate-50 p-3 dark:bg-slate-900/60">
+                <div id="close-incident" className="scroll-mt-4 space-y-2 rounded-2xl bg-slate-50 p-3 dark:bg-slate-900/60">
                   <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Close the incident: what was found?</label>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {OUTCOMES.map((o) => (
@@ -587,12 +637,13 @@ function PrimaryBtn({
   busy?: boolean;
   disabled?: boolean;
   icon?: ReactNode;
-  tone?: "dark" | "blue" | "emerald";
+  tone?: "dark" | "blue" | "emerald" | "red";
 }) {
   const tones = {
     dark: "bg-slate-950 hover:bg-slate-800 dark:bg-white dark:text-slate-950",
     blue: "bg-blue-600 hover:bg-blue-700",
     emerald: "bg-emerald-600 hover:bg-emerald-700",
+    red: "bg-red-600 hover:bg-red-700",
   };
   return (
     <button
