@@ -257,7 +257,7 @@ export function SimModal({
       <button type="button" aria-label="Close" className="absolute inset-0 bg-slate-950/55 backdrop-blur-sm" onClick={() => !submitting && onClose()} />
       <div className="relative flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[26px] bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-[26px] dark:bg-slate-950">
         {/* Header */}
-        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-5 pb-4 pt-4 text-white">
+        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] px-5 pb-4 pt-4 text-white">
           <div className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-red-500/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 left-10 h-40 w-40 rounded-full bg-sky-400/20 blur-3xl" />
           <div className="relative flex items-start gap-3">

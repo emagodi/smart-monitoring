@@ -23,7 +23,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-4 py-3.5 text-white sm:rounded-[26px] sm:px-5 sm:py-4 shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)]">
+    <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] px-4 py-3.5 text-white sm:rounded-[26px] sm:px-5 sm:py-4 shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)]">
       <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-sky-400/10 blur-3xl" />
       <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">

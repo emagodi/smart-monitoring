@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { useGeography, inArea } from '../Registry/geo';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import Alert from '../../components/ui/alert/Alert';
@@ -13,6 +14,7 @@ type TransformerTypeOption = 'GROUND_MOUNTED' | 'POLE_MOUNTED';
 export default function CreateTransformer() {
   const navigate = useNavigate();
   const { token, user, hasPermission } = useAuth();
+  const geo = useGeography(token);
   const isSupplierUser = Boolean(user?.supplierCode) || (user?.userType || '').toLowerCase() === 'supplier';
   
   const [depots, setDepots] = useState<DepotOption[]>([]);
@@ -139,7 +141,7 @@ export default function CreateTransformer() {
                    <div className="flex items-center gap-2 text-sm text-gray-500"><Loader2 className="w-4 h-4 animate-spin" /> Loading depots...</div>
                 ) : (
                   <SearchableSelect 
-                      options={depots} 
+                      options={inArea(depots, geo.areaIds?.depotIds)} 
                       value={depotInput} 
                       onChange={(v) => setDepotInput(v)} 
                       placeholder="Select Depot..." 

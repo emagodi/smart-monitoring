@@ -343,7 +343,7 @@ export default function TransformerRegistry() {
   return (
     <div className="space-y-4">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-5 py-4 text-white shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)]">
+      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#003a5a] via-[#004a70] to-[#005d8c] px-5 py-4 text-white shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)]">
         <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-sky-400/15 blur-3xl" />
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
