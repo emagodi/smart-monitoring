@@ -439,7 +439,7 @@ export default function ResponseDesk() {
                           {a.transformerName || "Unknown transformer"}
                         </p>
                         <p className="max-w-[240px] truncate text-slate-500">
-                          {a.depotId != null ? `${path.regionName} › ${path.districtName} › ${a.depotName || path.depotName}` : a.depotName || "No depot"}
+                          {path.regionId != null ? `${path.regionName} › ${path.districtName} › ${path.depotName}` : a.depotName || (a.depotId != null ? `Depot ${a.depotId}` : "No depot")}
                         </p>
                       </td>
                       <td className="text-slate-700 dark:text-slate-200">{a.supplierName || a.supplierCode || "—"}</td>
