@@ -3,6 +3,10 @@ export type EstateStats = {
   scope: "NATIONAL" | "PARTNER" | "DEPOT";
   scopeSupplierName?: string | null;
   scopeDepotId?: number | null;
+  /** How narrow the caller's area is: REGION / DISTRICT users come back with scope "DEPOT" too, limited to the depots under them. */
+  scopeLevel?: "NATIONAL" | "REGION" | "DISTRICT" | "DEPOT" | null;
+  scopeRegionId?: number | null;
+  scopeDistrictId?: number | null;
   transformers: number;
   groundMounted: number;
   poleMounted: number;

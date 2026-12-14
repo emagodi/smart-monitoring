@@ -70,6 +70,9 @@ public class MapService {
         out.put("scope", accessScopeService.isSupplierScoped() ? "PARTNER" : accessScopeService.isDepotScoped() ? "DEPOT" : "NATIONAL");
         out.put("scopeSupplierName", accessScopeService.getCurrentSupplierName());
         out.put("scopeDepotId", accessScopeService.getCurrentDepotId());
+        out.put("scopeLevel", accessScopeService.getScopeLevel());
+        out.put("scopeRegionId", accessScopeService.getCurrentRegionId());
+        out.put("scopeDistrictId", accessScopeService.getCurrentDistrictId());
         out.put("transformers", rows.size());
         out.put("groundMounted", gmt);
         out.put("poleMounted", pmt);

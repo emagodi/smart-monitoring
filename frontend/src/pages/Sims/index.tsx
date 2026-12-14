@@ -480,7 +480,7 @@ export default function SimsIndex() {
                     <tr key={sim.id} className={`transition hover:bg-blue-50/40 dark:hover:bg-slate-900 ${retired ? "opacity-60" : ""}`}>
                       <td className="px-4 py-2.5">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-[#0a2a6b] text-white shadow-sm shadow-blue-600/20">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-[#006aa6] text-white shadow-sm shadow-blue-600/20">
                             <CardSim className="h-4 w-4" />
                           </span>
                           <div className="min-w-0">

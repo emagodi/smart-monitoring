@@ -170,7 +170,7 @@ public class GatewayLinkService {
         MapSqlParameterSource p = new MapSqlParameterSource("eui", eui == null ? "-" : eui).addValue("gid", gatewayId)
                 .addValue("recent", Timestamp.valueOf(LocalDateTime.now().minusDays(7)));
         StringBuilder w = new StringBuilder();
-        if (scope.getCurrentDepotId() != null) { w.append(" AND t.depot_id = :scopeDepot"); p.addValue("scopeDepot", scope.getCurrentDepotId()); }
+        if (scope.isDepotScoped()) { w.append(" AND t.depot_id IN (:scopeDepots)"); p.addValue("scopeDepots", scope.scopeDepotParam()); }
         if (scope.isSupplierScoped()) { w.append(" AND (LOWER(t.supplier_code) = LOWER(:scopeSup) OR LOWER(c.supplier_code) = LOWER(:scopeSup))"); p.addValue("scopeSup", scope.getCurrentSupplierCode()); }
         List<Map<String, Object>> heard = jdbc.queryForList("""
                 SELECT t.id AS transformer_id, t.name AS transformer_name, t.transformer_number, t.depot_id, t.last_telemetry_at, t.lat, t.lng,

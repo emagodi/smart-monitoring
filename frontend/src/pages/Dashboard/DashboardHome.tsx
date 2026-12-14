@@ -122,6 +122,10 @@ export default function DashboardHome() {
   const scopeLabel = useMemo(() => {
     if (!s) return VIEW_META[active].blurb;
     if (s.scope === "PARTNER") return `${displayName(s.scopeSupplierName) || "Partner"} portal · ${VIEW_META.partner.blurb.toLowerCase()}`;
+    if (s.scope === "DEPOT" && s.scopeLevel === "REGION")
+      return `${geo.regionById.get(s.scopeRegionId ?? -1)?.name ?? "Your"} region · ${VIEW_META[active].blurb.toLowerCase()}`;
+    if (s.scope === "DEPOT" && s.scopeLevel === "DISTRICT")
+      return `${geo.districtById.get(s.scopeDistrictId ?? -1)?.name ?? "Your"} district · ${VIEW_META[active].blurb.toLowerCase()}`;
     if (s.scope === "DEPOT") return `${geo.pathOf(s.scopeDepotId).depotName} depot · ${VIEW_META[active].blurb.toLowerCase()}`;
     return `National · ${VIEW_META[active].blurb.toLowerCase()}`;
   }, [geo, s, active]);

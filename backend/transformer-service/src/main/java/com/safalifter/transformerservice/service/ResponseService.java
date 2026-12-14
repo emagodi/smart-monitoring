@@ -102,9 +102,9 @@ public class ResponseService {
     public ResponseBoardResponse board() {
         requirePermission(PERM_READ);
         AlertQueryRepository.AlertFilter openFilter = new AlertQueryRepository.AlertFilter(
-                accessScopeService.getCurrentSupplierCode(), accessScopeService.getCurrentDepotId(), "open", null, null);
+                accessScopeService.getCurrentSupplierCode(), accessScopeService.getScopeDepotIds(), "open", null, null);
         AlertQueryRepository.AlertFilter closedFilter = new AlertQueryRepository.AlertFilter(
-                accessScopeService.getCurrentSupplierCode(), accessScopeService.getCurrentDepotId(), "closed_recent", null, null);
+                accessScopeService.getCurrentSupplierCode(), accessScopeService.getScopeDepotIds(), "closed_recent", null, null);
         List<AlertResponse> open = alertQueryRepository.findPage(openFilter, 0, 300);
         List<AlertResponse> closed = alertQueryRepository.findPage(closedFilter, 0, 60);
 
@@ -617,12 +617,11 @@ public class ResponseService {
     }
 
     private List<ResponseVehicle> scopedVehicles() {
-        Long depotId = accessScopeService.getCurrentDepotId();
         if (accessScopeService.isSupplierScoped()) {
             return List.of(); // partners do not manage ZESA response vehicles
         }
-        return depotId != null
-                ? vehicleRepository.findAllByActiveTrueAndDepotIdOrderByRegistrationAsc(depotId)
+        return accessScopeService.isDepotScoped()
+                ? vehicleRepository.findAllByActiveTrueAndDepotIdInOrderByDepotNameAscRegistrationAsc(accessScopeService.scopeDepotParam())
                 : vehicleRepository.findAllByActiveTrueOrderByDepotNameAscRegistrationAsc();
     }
 
@@ -630,9 +629,8 @@ public class ResponseService {
         Alert alert = alertRepository.findById(alertId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alert " + alertId + " not found"));
         String supplierCode = accessScopeService.getCurrentSupplierCode();
-        Long depotId = accessScopeService.getCurrentDepotId();
         boolean visible = (supplierCode == null || supplierCode.equalsIgnoreCase(String.valueOf(alert.getSupplierCode())))
-                && (depotId == null || depotId.equals(alert.getDepotId()));
+                && accessScopeService.canSeeDepot(alert.getDepotId());
         if (!visible) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Alert " + alertId + " not found");
         }

@@ -85,8 +85,7 @@ public class GatewayMaintenanceService {
     public List<Map<String, Object>> duplicates() {
         forbidSupplier();
         List<Gateway> all = gatewayRepository.findAll();
-        Long depot = scope.getCurrentDepotId();
-        if (depot != null) all = all.stream().filter(g -> depot.equals(g.getDepotId())).toList();
+        if (scope.isDepotScoped()) all = all.stream().filter(g -> scope.canSeeDepot(g.getDepotId())).toList();
         List<Map<String, Object>> out = new ArrayList<>();
         for (int i = 0; i < all.size(); i++) {
             for (int j = i + 1; j < all.size(); j++) {
@@ -308,8 +307,7 @@ public class GatewayMaintenanceService {
 
     private Gateway load(long id) {
         Gateway g = gatewayRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Gateway not found"));
-        Long depot = scope.getCurrentDepotId();
-        if (depot != null && !depot.equals(g.getDepotId())) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Gateway not found");
+        if (!scope.canSeeDepot(g.getDepotId())) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Gateway not found");
         return g;
     }
 

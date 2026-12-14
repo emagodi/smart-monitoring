@@ -41,18 +41,34 @@ layer(base);
   --color-white: #ffffff;
   --color-black: #101828;
 
-  --color-brand-25: #f2f7ff;
-  --color-brand-50: #ecf3ff;
-  --color-brand-100: #dde9ff;
-  --color-brand-200: #c2d6ff;
-  --color-brand-300: #9cb9ff;
-  --color-brand-400: #7592ff;
-  --color-brand-500: #465fff;
-  --color-brand-600: #3641f5;
-  --color-brand-700: #2a31d8;
-  --color-brand-800: #252dae;
-  --color-brand-900: #262e89;
-  --color-brand-950: #161950;
+  --color-brand-25: #f2f9fd;
+  --color-brand-50: #e6f2f9;
+  --color-brand-100: #cce5f2;
+  --color-brand-200: #99cbe5;
+  --color-brand-300: #66b0d8;
+  --color-brand-400: #3396cb;
+  --color-brand-500: #007cbe;
+  --color-brand-600: #006aa6;
+  --color-brand-700: #00578a;
+  --color-brand-800: #00466f;
+  --color-brand-900: #003653;
+  --color-brand-950: #002438;
+
+  /* Powertel logo colours: blue PANTONE 279 (#007cbe), red PANTONE Bright Red C (#ed1c24) */
+  --color-ptel-blue: #007cbe;
+  --color-ptel-red: #ed1c24;
+  /* Tailwind blue-* remapped to the Powertel blue range so every bg-blue-600 button / text-blue-700 link matches the logo */
+  --color-blue-50: #e6f2f9;
+  --color-blue-100: #cce5f2;
+  --color-blue-200: #99cbe5;
+  --color-blue-300: #66b0d8;
+  --color-blue-400: #3396cb;
+  --color-blue-500: #1a89c5;
+  --color-blue-600: #007cbe;
+  --color-blue-700: #006aa6;
+  --color-blue-800: #00578a;
+  --color-blue-900: #00466f;
+  --color-blue-950: #002f4a;
 
   --color-blue-light-25: #f5fbff;
   --color-blue-light-50: #f0f9ff;
@@ -756,13 +772,13 @@ span.flatpickr-weekday,
 .flatpickr-day.selected.nextMonthDay,
 .flatpickr-day.startRange.nextMonthDay,
 .flatpickr-day.endRange.nextMonthDay {
-  background: #465fff;
+  background: #007cbe;
   @apply !border-brand-500 !bg-brand-500 hover:!border-brand-500 hover:!bg-brand-500;
 }
 .flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
 .flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
 .flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
-  box-shadow: -10px 0 0 #465fff;
+  box-shadow: -10px 0 0 #007cbe;
 }
 
 .flatpickr-months .flatpickr-prev-month svg,

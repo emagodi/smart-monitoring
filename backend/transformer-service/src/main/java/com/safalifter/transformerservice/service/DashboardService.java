@@ -270,14 +270,13 @@ public class DashboardService {
     private String scopeWhere(MapSqlParameterSource p) {
         StringBuilder w = new StringBuilder();
         String supplier = scope.getCurrentSupplierCode();
-        Long depot = scope.getCurrentDepotId();
         if (supplier != null) {
             w.append(" AND a.supplier_code = :scopeSupplier");
             p.addValue("scopeSupplier", supplier);
         }
-        if (depot != null) {
-            w.append(" AND a.depot_id = :scopeDepot");
-            p.addValue("scopeDepot", depot);
+        if (scope.isDepotScoped()) {
+            w.append(" AND a.depot_id IN (:scopeDepots)");
+            p.addValue("scopeDepots", scope.scopeDepotParam());
         }
         return w.toString();
     }

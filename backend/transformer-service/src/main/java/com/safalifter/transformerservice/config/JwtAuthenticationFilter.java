@@ -129,6 +129,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     accessProfile != null ? accessProfile.getSupplierCode() : null,
                     accessProfile != null ? accessProfile.getSupplierName() : null,
                     accessProfile != null ? accessProfile.getDepotId() : null,
+                    accessProfile != null ? accessProfile.getRegionId() : null,
+                    accessProfile != null ? accessProfile.getDistrictId() : null,
+                    accessProfile != null ? accessProfile.getScopeLevel() : null,
+                    accessProfile != null ? accessProfile.getScopeDepotIds() : null,
                     authorities
             );
             try {

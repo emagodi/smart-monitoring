@@ -157,10 +157,9 @@ public class OculusControlServiceImpl implements OculusControlService {
             if (built != null) result.add(built);
         }
 
-        // Depot users only see (and may only control) transformers in their own depot; unassigned devices are a registry job.
-        Long scopeDepot = accessScopeService.getCurrentDepotId();
-        if (scopeDepot != null) {
-            result.removeIf(r -> r.getDepotId() == null || !scopeDepot.equals(r.getDepotId()));
+        // Region / district / depot users only see (and may only control) transformers in their area; unassigned devices are a registry job.
+        if (accessScopeService.isDepotScoped()) {
+            result.removeIf(r -> !accessScopeService.canSeeDepot(r.getDepotId()));
         }
 
         result.sort(Comparator.comparing(
@@ -393,8 +392,7 @@ public class OculusControlServiceImpl implements OculusControlService {
 
         Transformer transformer = transformerRepository.findById(transformerId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Transformer with id " + transformerId + " not found"));
-        Long scopeDepot = accessScopeService.getCurrentDepotId();
-        if (scopeDepot != null && !scopeDepot.equals(transformer.getDepotId())) {
+        if (!accessScopeService.canSeeDepot(transformer.getDepotId())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Transformer with id " + transformerId + " not found");
         }
 

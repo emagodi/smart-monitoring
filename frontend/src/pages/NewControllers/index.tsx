@@ -236,7 +236,7 @@ export default function NewControllersIndex() {
                             type="button"
                             onClick={() => setCreatingFor(c.devEui)}
                             title="Create a new transformer from this device's EUI and link it"
-                            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0a2a6b] to-[#0b4fc4] px-3.5 text-xs font-semibold text-white shadow-sm shadow-blue-700/25 transition hover:brightness-110"
+                            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#006aa6] to-[#007cbe] px-3.5 text-xs font-semibold text-white shadow-sm shadow-blue-700/25 transition hover:brightness-110"
                           >
                             <Plus className="h-3.5 w-3.5" /> New transformer
                           </button>

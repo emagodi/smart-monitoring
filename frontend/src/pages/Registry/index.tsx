@@ -343,7 +343,7 @@ export default function TransformerRegistry() {
   return (
     <div className="space-y-4">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-slate-950 via-[#0a2a6b] to-[#0b4fc4] px-5 py-4 text-white shadow-[0_18px_40px_-24px_rgba(11,79,196,0.7)]">
+      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#00578a] via-[#006aa6] to-[#007cbe] px-5 py-4 text-white shadow-[0_18px_40px_-24px_rgba(0,124,190,0.7)]">
         <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-sky-400/15 blur-3xl" />
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -431,7 +431,7 @@ export default function TransformerRegistry() {
         <>
           {/* Filters: search + cascading Region -> District -> Depot, partner, type; status chips with counts */}
           <section className="relative overflow-hidden rounded-[22px] border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-[#0b4fc4] to-red-500" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-[#007cbe] to-[#ed1c24]" />
             <div className="space-y-2.5 p-3 pt-3.5">
               <div className={`grid gap-2 md:grid-cols-2 ${isDepot ? "xl:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))]" : "xl:grid-cols-[minmax(0,1.7fr)_repeat(5,minmax(0,1fr))]"}`}>
                 <label className="relative flex items-center">

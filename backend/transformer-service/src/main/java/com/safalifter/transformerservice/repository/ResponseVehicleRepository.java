@@ -8,5 +8,6 @@ import java.util.List;
 public interface ResponseVehicleRepository extends JpaRepository<ResponseVehicle, Long> {
     List<ResponseVehicle> findAllByActiveTrueOrderByDepotNameAscRegistrationAsc();
     List<ResponseVehicle> findAllByActiveTrueAndDepotIdOrderByRegistrationAsc(Long depotId);
+    List<ResponseVehicle> findAllByActiveTrueAndDepotIdInOrderByDepotNameAscRegistrationAsc(java.util.Collection<Long> depotIds);
     boolean existsByRegistrationIgnoreCaseAndActiveTrue(String registration);
 }

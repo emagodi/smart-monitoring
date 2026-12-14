@@ -175,7 +175,7 @@ public class AlertServiceImpl implements AlertService {
         Pageable pageable = PageRequest.of(sanitizedPage, sanitizedSize);
         AlertQueryRepository.AlertFilter filter = new AlertQueryRepository.AlertFilter(
                 accessScopeService.getCurrentSupplierCode(),
-                accessScopeService.getCurrentDepotId(),
+                accessScopeService.getScopeDepotIds(),
                 status,
                 transformerId,
                 query
@@ -192,7 +192,7 @@ public class AlertServiceImpl implements AlertService {
         // (many agents, auto refresh) runs it a few times a minute instead of on every page view.
         return summaryCache.get(accessScopeService.scopeKey(), () -> {
             AlertSummaryResponse summary = alertQueryRepository.summary(
-                    accessScopeService.getCurrentSupplierCode(), accessScopeService.getCurrentDepotId());
+                    accessScopeService.getCurrentSupplierCode(), accessScopeService.getScopeDepotIds());
             summary.setTransformersWithOpenAlerts(transformerStates(true).size());
             return summary;
         });
@@ -205,7 +205,7 @@ public class AlertServiceImpl implements AlertService {
     @Transactional(readOnly = true)
     public List<TransformerAlertStateResponse> transformerStates(boolean openOnly) {
         return alertStateService.list(
-                accessScopeService.getCurrentSupplierCode(), accessScopeService.getCurrentDepotId(), openOnly);
+                accessScopeService.getCurrentSupplierCode(), accessScopeService.getScopeDepotIds(), openOnly);
     }
 
     @Override
@@ -214,9 +214,8 @@ public class AlertServiceImpl implements AlertService {
         TransformerAlertStateResponse state = alertStateService.get(transformerId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No alerts recorded for transformer " + transformerId));
         String supplierCode = accessScopeService.getCurrentSupplierCode();
-        Long depotId = accessScopeService.getCurrentDepotId();
         boolean visible = (supplierCode == null || supplierCode.equalsIgnoreCase(String.valueOf(state.getSupplierCode())))
-                && (depotId == null || depotId.equals(state.getDepotId()));
+                && accessScopeService.canSeeDepot(state.getDepotId());
         if (!visible) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No alerts recorded for transformer " + transformerId);
         }
@@ -363,8 +362,7 @@ public class AlertServiceImpl implements AlertService {
         if (supplierCode != null && !supplierCode.equalsIgnoreCase(String.valueOf(alert.getSupplierCode()))) {
             return false;
         }
-        Long depotId = accessScopeService.getCurrentDepotId();
-        return depotId == null || depotId.equals(alert.getDepotId());
+        return accessScopeService.canSeeDepot(alert.getDepotId());
     }
 
     private AlertCase createInitialCase(Alert alert) {

@@ -160,9 +160,8 @@ public class DutyService {
         Map<String, Object> m = new LinkedHashMap<>();
         List<Long> on = email == null ? List.of() : jdbc.queryForList(
                 "SELECT depot_id FROM duty_roster WHERE LOWER(user_email) = LOWER(:e) AND on_duty = 1", Map.of("e", email), Long.class);
-        Long depot = scope.getCurrentDepotId();
-        Long configured = depot != null
-                ? jdbc.queryForObject("SELECT COUNT(*) FROM duty_roster WHERE depot_id = :d AND on_duty = 1", Map.of("d", depot), Long.class)
+        Long configured = scope.isDepotScoped()
+                ? jdbc.queryForObject("SELECT COUNT(*) FROM duty_roster WHERE depot_id IN (:d) AND on_duty = 1", Map.of("d", scope.scopeDepotParam()), Long.class)
                 : jdbc.queryForObject("SELECT COUNT(*) FROM duty_roster WHERE on_duty = 1", Map.of(), Long.class);
         m.put("onDuty", !on.isEmpty());
         m.put("depotIds", on);
@@ -176,7 +175,7 @@ public class DutyService {
         Map<Long, Long> m = new LinkedHashMap<>();
         MapSqlParameterSource p = new MapSqlParameterSource();
         String w = "";
-        if (scope.getCurrentDepotId() != null) { w = " AND depot_id = :d"; p.addValue("d", scope.getCurrentDepotId()); }
+        if (scope.isDepotScoped()) { w = " AND depot_id IN (:d)"; p.addValue("d", scope.scopeDepotParam()); }
         jdbc.query("SELECT depot_id, COUNT(*) FROM duty_roster WHERE on_duty = 1" + w + " GROUP BY depot_id", p,
                 (org.springframework.jdbc.core.RowCallbackHandler) rs -> m.put(rs.getLong(1), rs.getLong(2)));
         return m;
@@ -184,12 +183,12 @@ public class DutyService {
 
     private List<Long> allowedDepots(List<Long> requested) {
         List<Long> list = requested == null ? List.of() : requested.stream().filter(Objects::nonNull).distinct().toList();
-        Long mine = scope.getCurrentDepotId();
-        if (mine != null) {
-            if (!list.isEmpty() && list.stream().anyMatch(d -> !d.equals(mine))) {
-                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only manage the roster of your own depot");
+        if (scope.isDepotScoped()) {
+            if (list.stream().anyMatch(d -> !scope.canSeeDepot(d))) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only manage the roster of depots in your area");
             }
-            return List.of(mine);
+            // Depot users manage their own depot; region/district users pick from the depots in their area.
+            return list.isEmpty() ? scope.getScopeDepotIds() : list;
         }
         if (scope.isSupplierScoped()) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Partners do not manage the Loss Control roster");
         return list;

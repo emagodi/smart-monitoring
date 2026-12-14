@@ -87,7 +87,7 @@ export default function ReportsPage() {
             className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-blue-50/60 p-4 text-left transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-600/10 dark:border-slate-800 dark:from-slate-900 dark:to-blue-950/30"
           >
             <div className="flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#0a2a6b] to-[#0b4fc4] text-white shadow-sm shadow-blue-600/30">{r.icon}</span>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#006aa6] to-[#007cbe] text-white shadow-sm shadow-blue-600/30">{r.icon}</span>
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-slate-900 group-hover:text-blue-700 dark:text-slate-100">{r.title}</p>
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{r.description}</p>

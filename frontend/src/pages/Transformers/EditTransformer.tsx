@@ -720,7 +720,7 @@ function AtAGlance({ id, token }: { id?: string; token?: string | null }) {
   const alerts = al.data?.content ?? [];
   return (
     <section className="relative overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-[#0b4fc4] to-red-500" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-[#007cbe] to-[#ed1c24]" />
       <div className="flex items-center justify-between gap-2 px-4 pb-2 pt-4">
         <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
           <Activity className="h-4 w-4 text-blue-600" /> At a glance

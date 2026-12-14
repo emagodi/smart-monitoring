@@ -144,8 +144,8 @@ public class FaultService {
         List<Map<String, Object>> t = jdbc.queryForList("SELECT id, name, depot_id, supplier_code, supplier_name FROM transformers WHERE id = :id", Map.of("id", transformerId));
         if (t.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Transformer not found");
         Map<String, Object> tr = t.get(0);
-        if (scoped && scope.getCurrentDepotId() != null && tr.get("depot_id") != null && !scope.getCurrentDepotId().equals(((Number) tr.get("depot_id")).longValue())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "That transformer is not in your depot");
+        if (scoped && tr.get("depot_id") != null && !scope.canSeeDepot(((Number) tr.get("depot_id")).longValue())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "That transformer is not in your area");
         }
         String supplier = (String) tr.get("supplier_code");
         String supplierName = (String) tr.get("supplier_name");
@@ -251,7 +251,7 @@ public class FaultService {
 
     private void scope(List<String> where, MapSqlParameterSource p) {
         if (scope.isSupplierScoped()) { where.add("LOWER(f.supplier_code) = LOWER(:scopeSup)"); p.addValue("scopeSup", scope.getCurrentSupplierCode()); }
-        if (scope.getCurrentDepotId() != null) { where.add("f.depot_id = :scopeDepot"); p.addValue("scopeDepot", scope.getCurrentDepotId()); }
+        if (scope.isDepotScoped()) { where.add("f.depot_id IN (:scopeDepots)"); p.addValue("scopeDepots", scope.scopeDepotParam()); }
     }
 
     private void require(String... anyOf) {
