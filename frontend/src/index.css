@@ -1287,15 +1287,18 @@ table:not(.plain-table) > thead th {
   color: #64748b;
   white-space: nowrap;
 }
-table:not(.plain-table) > tbody > tr { border-top: 1px solid rgb(226 232 240 / 0.9); }
-table:not(.plain-table) > tbody > tr:first-child { border-top: 0; }
+/* The line between rows is drawn on every cell, so it shows whatever border model or row classes a table uses. */
+table:not(.plain-table) > tbody > tr > td { border-top: 1px solid #e2e8f0; }
+table:not(.plain-table) > tbody > tr:first-child > td { border-top: 0; }
+table:not(.plain-table) > tbody > tr:last-child > td { border-bottom: 1px solid #e2e8f0; }
 table:not(.plain-table) > tbody > tr:hover { background: linear-gradient(90deg, rgb(230 242 249 / 0.45), rgb(254 242 242 / 0.35)); }
 .dark table:not(.plain-table) > thead {
   background: linear-gradient(90deg, rgb(0 124 190 / 0.12), #0f172a 50%, rgb(239 68 68 / 0.1));
   border-bottom-color: #1e293b;
 }
 .dark table:not(.plain-table) > thead th { color: #94a3b8; }
-.dark table:not(.plain-table) > tbody > tr { border-top-color: #1e293b; }
+.dark table:not(.plain-table) > tbody > tr > td { border-top-color: #1e293b; }
+.dark table:not(.plain-table) > tbody > tr:last-child > td { border-bottom-color: #1e293b; }
 .dark table:not(.plain-table) > tbody > tr:hover { background: linear-gradient(90deg, rgb(0 124 190 / 0.06), rgb(239 68 68 / 0.05)); }
 /* Same spacing and text size everywhere (as on the Gateways table): applied over each table's own classes. */
 table:not(.plain-table) > thead th { padding: 12px 16px; }
